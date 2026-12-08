@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block title %}Eventos Inscritos | Participantes{% endblock %}
+
+{% block content %}
+  <div class="space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="badge badge-subtle-primary mb-2">Módulo de Participantes</span>
+        <h1 class="text-2xl font-bold text-default mb-1">Eventos Inscritos</h1>
+        <p class="text-sm text-muted mb-0">
+          Consulte, filtre e gerencie as inscrições registradas nos eventos.
+        </p>
+      </div>
+      {% if perms.participante.add_participante %}
+        <a href="{% url 'participante:cadastrar_participante' %}" class="btn btn-primary">
+          Nova Inscrição
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header flex items-center justify-between gap-3">
+        <h2 class="card-title text-base font-semibold mb-0">Filtrar Inscrições</h2>
+        {% if filtros_ativos %}
+          <span class="badge badge-subtle-info text-xs">Filtros aplicados</span>
+        {% endif %}
+      </div>
+      <div class="card-body">
+        {% if filtro_form.errors %}
+          <div class="alert alert-subtle-danger mb-4" role="alert">
+            <ul class="list-disc ps-5 mb-0 text-sm">
+              {% for field in filtro_form %}
+                {% for error in field.errors %}
+                  <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                {% endfor %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'participante:listar_inscricoes' %}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          {% csrf_token %}
+
+          <div class="form-field">
+            <label for="{{ filtro_form.evento.id_for_label }}" class="form-label font-medium">
+              {{ filtro_form.evento.label }}
+            </label>
+            {{ filtro_form.evento }}
+          </div>
+
+          <div class="form-field">
+            <label for="{{ filtro_form.matricula.id_for_label }}" class="form-label font-medium">
+              {{ filtro_form.matricula.label }}
+            </label>
+            {{ filtro_form.matricula }}
+          </div>
+
+          <div class="form-field">
+            <label for="{{ filtro_form.status.id_for_label }}" class="form-label font-medium">
+              {{ filtro_form.status.label }}
+            </label>
+            {{ filtro_form.status }}
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="submit" class="btn btn-primary flex-1">
+              Filtrar
+            </button>
+            <a href="{% url 'participante:listar_inscricoes' %}" class="btn btn-outline-neutral">
+              Limpar
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header flex flex-wrap items-center justify-between gap-3">
+        <h2 class="card-title text-base font-semibold mb-0">Lista de Inscrições</h2>
+        <span class="badge badge-subtle-neutral text-xs">
+          {{ participantes|length }} registro{{ participantes|length|pluralize }}
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="table table-highlight table-hover mb-0">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Participante</th>
+              <th scope="col">Matrícula</th>
+              <th scope="col">Evento</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in participantes %}
+              <tr>
+                <th scope="row" class="font-medium text-muted">#{{ item.id }}</th>
+                <td>
+                  <div class="font-medium text-default">{{ item.matricula.nome }}</div>
+                  <div class="text-xs text-muted">{{ item.matricula.email }}</div>
+                </td>
+                <td>
+                  <span class="badge badge-subtle-neutral">{{ item.matricula.matricula }}</span>
+                </td>
+                <td>
+                  <span class="badge badge-subtle-primary">{{ item.evento.titulo }}</span>
+                </td>
+                <td>
+                  {% if item.status == 'em_breve' %}
+                    <span class="badge badge-subtle-warning">Em breve</span>
+                  {% elif item.status == 'confirmado' %}
+                    <span class="badge badge-subtle-success">Confirmado</span>
+                  {% elif item.status == 'cancelado' %}
+                    <span class="badge badge-subtle-danger">Cancelado</span>
+                  {% else %}
+                    <span class="badge badge-subtle-neutral">{{ item.status }}</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  {% if perms.participante.delete_participante %}
+                    <form
+                      method="post"
+                      action="{% url 'participante:sair_evento' item.id %}"
+                      onsubmit="return confirm('Confirma que deseja sair deste evento?')"
+                      class="inline m-0"
+                    >
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-subtle-danger btn-sm">
+                        Sair do Evento
+                      </button>
+                    </form>
+                  {% else %}
+                    <span class="text-xs text-muted">—</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6" class="py-10 text-center">
+                  <div class="flex flex-col items-center justify-center gap-3">
+                    <p class="text-default font-medium mb-0">
+                      Nenhuma inscrição encontrada.
+                    </p>
+                    <p class="text-sm text-muted mb-0">
+                      {% if filtros_ativos %}
+                        Tente ajustar ou limpar os filtros informados acima.
+                      {% else %}
+                        Ainda não há participantes inscritos em eventos.
+                      {% endif %}
+                    </p>
+                    <div class="flex items-center gap-2 mt-1">
+                      {% if filtros_ativos %}
+                        <a href="{% url 'participante:listar_inscricoes' %}" class="btn btn-outline-neutral btn-sm">
+                          Limpar Filtros
+                        </a>
+                      {% endif %}
+                      {% if perms.participante.add_participante %}
+                        <a href="{% url 'participante:cadastrar_participante' %}" class="btn btn-primary btn-sm">
+                          Nova Inscrição
+                        </a>
+                      {% endif %}
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}
