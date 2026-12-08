@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eventos | Gestão de Eventos{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'eventos/css/eventos.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="ev-hero flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <span class="badge badge-subtle-info mb-2">Painel Acadêmico</span>
+      <h1 class="mb-1 text-2xl font-semibold text-white">Eventos</h1>
+      <p class="ev-hero-subtitle mb-0 text-sm">
+        Gerencie a agenda de eventos, vagas disponíveis, categorias e locais associados.
+      </p>
+    </div>
+    {% if perms.eventos.add_evento %}
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="{% url 'eventos:criar_evento' %}" class="btn btn-primary">
+          + Novo Evento
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <nav class="ev-subnav" aria-label="Navegação do módulo Eventos">
+    <a href="{% url 'eventos:lista_eventos' %}" class="ev-subnav-link ev-active">Eventos</a>
+    <a href="{% url 'eventos:lista_categorias' %}" class="ev-subnav-link">Categorias</a>
+    <a href="{% url 'eventos:lista_locais' %}" class="ev-subnav-link">Locais</a>
+  </nav>
+
+  <div class="card ev-card">
+    <div class="ev-card-header flex flex-wrap items-center justify-between gap-2">
+      <h2 class="mb-0 text-base font-semibold">Listagem de Eventos</h2>
+      <span class="badge badge-subtle-primary">{{ eventos|length }} registro{{ eventos|length|pluralize:"s" }}</span>
+    </div>
+
+    {% if eventos %}
+      <div class="overflow-x-auto">
+        <table class="table table-hover mb-0 align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Título</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Local</th>
+              <th scope="col">Início</th>
+              <th scope="col">Término</th>
+              <th scope="col">Vagas</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for evento in eventos %}
+              <tr>
+                <td>
+                  <a href="{% url 'eventos:detalhe_evento' evento.pk %}" class="link link-hover link-primary font-medium">
+                    {{ evento.titulo }}
+                  </a>
+                </td>
+                <td>
+                  <span class="badge badge-subtle-neutral">{{ evento.categoria.nome }}</span>
+                </td>
+                <td>
+                  <div class="font-medium">{{ evento.local.nome }}</div>
+                  <div class="text-xs text-muted">Cap. máx.: {{ evento.local.capacidade_maxima }}</div>
+                </td>
+                <td class="whitespace-nowrap text-sm">{{ evento.data_inicio|date:"d/m/Y H:i" }}</td>
+                <td class="whitespace-nowrap text-sm">{{ evento.data_fim|date:"d/m/Y H:i" }}</td>
+                <td>
+                  <span class="ev-capacity-pill">{{ evento.vagas }} / {{ evento.local.capacidade_maxima }}</span>
+                </td>
+                <td>
+                  {% if evento.status == 'planejado' %}
+                    <span class="badge badge-subtle-info">{{ evento.get_status_display }}</span>
+                  {% elif evento.status == 'em_andamento' %}
+                    <span class="badge badge-subtle-success">{{ evento.get_status_display }}</span>
+                  {% elif evento.status == 'encerrado' %}
+                    <span class="badge badge-subtle-neutral">{{ evento.get_status_display }}</span>
+                  {% else %}
+                    <span class="badge badge-subtle-danger">{{ evento.get_status_display }}</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  <div class="ev-actions-inline justify-end">
+                    <a href="{% url 'eventos:detalhe_evento' evento.pk %}" class="btn btn-subtle-info btn-sm">Detalhes</a>
+                    {% if perms.eventos.change_evento %}
+                      <a href="{% url 'eventos:editar_evento' evento.pk %}" class="btn btn-subtle-primary btn-sm">Editar</a>
+                    {% endif %}
+                    {% if perms.eventos.delete_evento %}
+                      <form
+                        method="post"
+                        action="{% url 'eventos:excluir_evento' evento.pk %}"
+                        class="inline m-0"
+                        onsubmit="return confirm('Confirma a exclusão deste registro?')"
+                      >
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-subtle-danger btn-sm">Excluir</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="8" class="text-center text-muted py-6">Nenhum evento cadastrado.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="ev-empty-state">
+        <div class="ev-empty-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V2h2v2h8V2h2v2h1q.825 0 1.413.588T21 6v14q0 .825-.587 1.413T19 22zm0-2h14V10H5zM5 8h14V6H5z"/>
+          </svg>
+        </div>
+        <h3 class="mb-1 text-lg font-semibold">Nenhum evento cadastrado</h3>
+        <p class="mb-4 text-sm text-muted">
+          Comece cadastrando uma categoria, um local e seu primeiro evento acadêmico.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2">
+          {% if perms.eventos.add_evento %}
+            <a href="{% url 'eventos:criar_evento' %}" class="btn btn-primary">Cadastrar Evento</a>
+          {% endif %}
+          <a href="{% url 'eventos:lista_categorias' %}" class="btn btn-outline-neutral">Ver Categorias</a>
+          <a href="{% url 'eventos:lista_locais' %}" class="btn btn-outline-neutral">Ver Locais</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

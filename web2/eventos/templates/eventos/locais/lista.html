@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Locais | Gestão de Eventos{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'eventos/css/eventos.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="ev-hero flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <span class="badge badge-subtle-info mb-2">Infraestrutura</span>
+      <h1 class="mb-1 text-2xl font-semibold text-white">Locais</h1>
+      <p class="ev-hero-subtitle mb-0 text-sm">
+        Gerencie auditórios, salas, laboratórios e suas respectivas capacidades máximas.
+      </p>
+    </div>
+    {% if perms.eventos.add_local %}
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="{% url 'eventos:criar_local' %}" class="btn btn-primary">
+          + Novo Local
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <nav class="ev-subnav" aria-label="Navegação do módulo Eventos">
+    <a href="{% url 'eventos:lista_eventos' %}" class="ev-subnav-link">Eventos</a>
+    <a href="{% url 'eventos:lista_categorias' %}" class="ev-subnav-link">Categorias</a>
+    <a href="{% url 'eventos:lista_locais' %}" class="ev-subnav-link ev-active">Locais</a>
+  </nav>
+
+  <div class="card ev-card">
+    <div class="ev-card-header flex flex-wrap items-center justify-between gap-2">
+      <h2 class="mb-0 text-base font-semibold">Listagem de Locais</h2>
+      <span class="badge badge-subtle-primary">{{ locais|length }} registro{{ locais|length|pluralize:"s" }}</span>
+    </div>
+
+    {% if locais %}
+      <div class="overflow-x-auto">
+        <table class="table table-hover mb-0 align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">Endereço</th>
+              <th scope="col">Capacidade Máxima</th>
+              <th scope="col">Situação</th>
+              <th scope="col" class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for local in locais %}
+              <tr>
+                <td>
+                  <a href="{% url 'eventos:detalhe_local' local.pk %}" class="link link-hover link-primary font-medium">
+                    {{ local.nome }}
+                  </a>
+                </td>
+                <td class="text-sm font-medium">{{ local.endereco }}</td>
+                <td>
+                  <span class="ev-capacity-pill">{{ local.capacidade_maxima }} lugar{{ local.capacidade_maxima|pluralize:"es" }}</span>
+                </td>
+                <td>
+                  {% if local.ativo %}
+                    <span class="badge badge-subtle-success">Ativo</span>
+                  {% else %}
+                    <span class="badge badge-subtle-danger">Inativo</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  <div class="ev-actions-inline justify-end">
+                    <a href="{% url 'eventos:detalhe_local' local.pk %}" class="btn btn-subtle-info btn-sm">Detalhes</a>
+                    {% if perms.eventos.change_local %}
+                      <a href="{% url 'eventos:editar_local' local.pk %}" class="btn btn-subtle-primary btn-sm">Editar</a>
+                    {% endif %}
+                    {% if perms.eventos.delete_local %}
+                      <form
+                        method="post"
+                        action="{% url 'eventos:excluir_local' local.pk %}"
+                        class="inline m-0"
+                        onsubmit="return confirm('Confirma a exclusão deste registro?')"
+                      >
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-subtle-danger btn-sm">Excluir</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="5" class="text-center text-muted py-6">Nenhum local cadastrado.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="ev-empty-state">
+        <div class="ev-empty-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 12q.825 0 1.413-.587T14 10t-.587-1.412T12 8t-1.412.588T10 10t.588 1.413T12 12m0 7.35q3.05-2.8 4.525-5.087T18 10.2q0-2.725-1.737-4.462T12 4T7.738 5.738T6 10.2q0 1.775 1.475 4.063T12 19.35M12 22q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2t5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22"/>
+          </svg>
+        </div>
+        <h3 class="mb-1 text-lg font-semibold">Nenhum local cadastrado</h3>
+        <p class="mb-4 text-sm text-muted">
+          Cadastre os espaços físicos onde os eventos serão realizados, informando endereço e capacidade máxima.
+        </p>
+        {% if perms.eventos.add_local %}
+          <a href="{% url 'eventos:criar_local' %}" class="btn btn-primary">Cadastrar Local</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

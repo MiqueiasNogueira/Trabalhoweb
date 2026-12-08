@@ -1,0 +1,210 @@
+/*
+ * CSS complementar do Sistema de Gestão de Eventos (LPW I)
+ *
+ * Contém exclusivamente as classes utilitárias (Tailwind v4) e variantes de
+ * componentes (Hummingbird UI) utilizadas pelos templates do projeto que não
+ * estavam presentes no bundle pré-compilado original (main-CsgFyUFh.css).
+ *
+ * Espelha a estrutura real de camadas do bundle (main-CsgFyUFh.css):
+ * - Variantes de componentes (.alert-*, .badge-*) em `@layer utilities { @layer base }`
+ * - Utilitários responsivos e de espaçamento em `@layer utilities`
+ */
+
+@layer utilities {
+  @layer base {
+    /* Alertas dispensáveis */
+    .alert-dismissible {
+      justify-content: space-between;
+    }
+
+    .alert-dismissible .btn-close {
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /*
+     * Badges semânticos ausentes no bundle pré-compilado.
+     * Os tokens --color-*-dark do Hummingbird UI se adaptam automaticamente ao
+     * tema claro (tons 600/700) e ao tema escuro (tons 300), garantindo alto
+     * contraste WCAG AA em ambos os modos.
+     */
+    .badge-success {
+      --badge-bg: var(--color-success);
+      --badge-color: var(--color-inverse);
+      --badge-link-hover-bg: var(--color-success-dark);
+    }
+
+    .badge-subtle-success {
+      --badge-bg: rgba(16, 185, 129, 0.15);
+      --badge-color: var(--color-success-dark);
+      --badge-border-color: rgba(16, 185, 129, 0.5);
+      --badge-link-hover-bg: rgba(16, 185, 129, 0.25);
+    }
+
+    .badge-subtle-danger {
+      --badge-bg: rgba(239, 68, 68, 0.15);
+      --badge-color: var(--color-danger-dark);
+      --badge-border-color: rgba(239, 68, 68, 0.5);
+      --badge-link-hover-bg: rgba(239, 68, 68, 0.25);
+    }
+
+    .badge-subtle-warning {
+      --badge-bg: rgba(245, 158, 11, 0.15);
+      --badge-color: var(--color-warning-dark);
+      --badge-border-color: rgba(245, 158, 11, 0.5);
+      --badge-link-hover-bg: rgba(245, 158, 11, 0.25);
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .badge-subtle-success {
+        --badge-bg: color-mix(in oklab, var(--color-success) 15%, transparent);
+        --badge-border-color: color-mix(in oklab, var(--color-success) 50%, transparent);
+      }
+
+      .badge-subtle-danger {
+        --badge-bg: color-mix(in oklab, var(--color-danger) 15%, transparent);
+        --badge-border-color: color-mix(in oklab, var(--color-danger) 50%, transparent);
+      }
+
+      .badge-subtle-warning {
+        --badge-bg: color-mix(in oklab, var(--color-warning) 15%, transparent);
+        --badge-border-color: color-mix(in oklab, var(--color-warning) 50%, transparent);
+      }
+    }
+  }
+
+  /* Superfícies translúcidas em cabeçalhos escuros */
+  .bg-white\/10 {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .border-white\/30 {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Dimensões e larguras máximas */
+  .h-6 {
+    height: 1.5rem;
+  }
+
+  .max-w-md {
+    max-width: 28rem;
+  }
+
+  .max-w-2xl {
+    max-width: 42rem;
+  }
+
+  .max-w-7xl {
+    max-width: 80rem;
+  }
+
+  /* Espaçamentos (shorthand antes de longhand para preservar .ms-auto) */
+  .m-0 {
+    margin: 0;
+  }
+
+  .ms-auto {
+    margin-inline-start: auto;
+  }
+
+  .me-1 {
+    margin-inline-end: 0.25rem;
+  }
+
+  .mt-0\.5 {
+    margin-top: 0.125rem;
+  }
+
+  .mt-1 {
+    margin-top: 0.25rem;
+  }
+
+  .mt-5 {
+    margin-top: 1.25rem;
+  }
+
+  .ps-5 {
+    padding-inline-start: 1.25rem;
+  }
+
+  .pt-3 {
+    padding-top: 0.75rem;
+  }
+
+  .pt-4 {
+    padding-top: 1rem;
+  }
+
+  .px-2 {
+    padding-inline: 0.5rem;
+  }
+
+  .px-2\.5 {
+    padding-inline: 0.625rem;
+  }
+
+  .py-0\.5 {
+    padding-block: 0.125rem;
+  }
+
+  .py-1\.5 {
+    padding-block: 0.375rem;
+  }
+
+  .py-6 {
+    padding-block: 1.5rem;
+  }
+
+  .space-y-1 > :not(:last-child) {
+    margin-bottom: 0.25rem;
+  }
+
+  /* Quebra de texto */
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
+
+  /* Breakpoints responsivos (alinhados ao Tailwind CSS v4) */
+  @media (min-width: 40rem) {
+    .sm\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+
+    .sm\:inline-block {
+      display: inline-block;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .md\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+
+    .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .md\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lg\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+
+    .lg\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lg\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

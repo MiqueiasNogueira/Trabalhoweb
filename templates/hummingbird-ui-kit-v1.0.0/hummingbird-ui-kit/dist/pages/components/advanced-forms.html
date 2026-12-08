@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Advanced Forms – Hummingbird UI Kit</title>
+<meta name="description" content="Searchable selects, date &amp; time pickers, range sliders and file uploaders." />
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
+/>
+<script>
+  // apply the saved / system color mode before first paint to avoid a flash
+  document.documentElement.classList.toggle(
+    'dark',
+    localStorage.theme === 'dark' ||
+      (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches),
+  );
+</script>
+  <style>.sk-1t8gfj{--shiki-light:#6f42c1;--shiki-dark:#b392f0}.sk-mdbnqw{--shiki-light:#032f62;--shiki-dark:#9ecbff}.sk-25qmca{--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e}.sk-140thh{--shiki-light:#24292e;--shiki-dark:#e1e4e8}.sk-17hn0y{--shiki-light:#22863a;--shiki-dark:#85e89d}.sk-21nrsd{--shiki-light:#6a737d;--shiki-dark:#6a737d}.sk-dzsirb{--shiki-light:#005cc5;--shiki-dark:#79b8ff}</style>
+  <script defer src="../../assets/main-CUC8T9xT.js"></script>
+<script defer src="../../assets/pages/components/advanced-forms-3Sx5bANJ.js"></script>
+    <link rel="stylesheet" href="../../assets/main-CsgFyUFh.css">
+</head>
+  <body class="bg-default">
+    <nav class="sticky top-0 z-1035 border-b border-subtle bg-default px-6 py-3.75 md:px-10">
+  <div class="container flex max-w-8xl items-center px-0">
+    <a class="navbar-brand me-4 flex items-center gap-2 py-1.25" href="../../index.html">
+      <img src="data:image/svg+xml,%3csvg%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M12.1133%207.89795C14.2436%206.57359%2017.6715%205.77144%2020.2412%2010.144L31.8516%2033.1509L26.1406%2028.4106C24.951%2027.4233%2023.5056%2026.8099%2022.0498%2026.2896C18.902%2025.1643%2014.7999%2022.6024%2013.7441%2017.8813C13.3402%2016.0748%2012.7591%2012.4889%2011.3506%2010.9458C10.9981%2010.5598%2010.4968%2010.363%2010.0029%2010.1919L2.80859%207.69873L10.0488%208.44775C10.7762%208.52294%2011.4923%208.28402%2012.1133%207.89795ZM22.418%2012.5503C24.3479%2010.6792%2030.0315%207.25055%2037.2021%208.54346L25.498%2018.6538L22.418%2012.5503ZM13.9941%208.53174C13.3243%208.53197%2012.7814%209.07479%2012.7812%209.74463C12.7812%2010.4146%2013.3242%2010.9583%2013.9941%2010.9585C14.6642%2010.9585%2015.208%2010.4147%2015.208%209.74463C15.2079%209.07465%2014.6642%208.53174%2013.9941%208.53174Z'%20fill='url(%23paint0_linear_34526_29939)'/%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_34526_29939'%20x1='18.0887'%20y1='-2.5233'%20x2='39.9227'%20y2='49.1967'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%231E90FF'/%3e%3cstop%20offset='0.5'%20stop-color='%230074E6'/%3e%3cstop%20offset='1'%20stop-color='%23003970'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e" alt="Hummingbird logo" class="size-10" />
+      <span class="hidden text-xl font-semibold text-muted sm:inline">hummingbird</span>
+    </a>
+    <span class="badge badge-subtle-primary shrink-0">UI Kit</span>
+
+    <div class="ms-auto flex items-center gap-2">
+      <a
+        href="https://hbui.dev"
+        target="_blank"
+        rel="noopener"
+        class="nav-link hidden rounded-lg px-4 py-2 text-sm text-default hover:bg-muted sm:block"
+        >Documentation</a
+      >
+      <span class="mx-2 hidden h-8 border-l border-subtle sm:block"></span>
+      <button
+        type="button"
+        class="btn btn-circle btn-subtle-neutral"
+        data-theme-toggle-btn
+        aria-label="Toggle light/dark mode"
+        data-bs-toggle="tooltip"
+        data-bs-placement="bottom"
+        data-bs-title="Toggle light/dark mode"
+      >
+        
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="dark:hidden" viewBox="0 0 24 24"
+  ><path
+    fill="currentColor"
+    d="M12 21.154q-.69 0-1.201-.463t-.607-1.152h3.616q-.096.69-.607 1.152T12 21.154m-3-3.385q-.213 0-.357-.143t-.143-.357t.143-.356t.357-.144h6q.214 0 .357.144t.143.356t-.143.357t-.357.143zM8.558 15q-1.417-.929-2.238-2.356T5.5 9.5q0-2.721 1.89-4.61T12 3t4.61 1.89T18.5 9.5q0 1.717-.82 3.144T15.442 15zm.292-1h6.3q1.125-.8 1.738-1.975T17.5 9.5q0-2.3-1.6-3.9T12 4T8.1 5.6T6.5 9.5q0 1.35.613 2.525T8.85 14M12 14"
+  ></path></svg
+>
+        
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="hidden dark:block" viewBox="0 0 24 24"
+  ><path
+    fill="currentColor"
+    d="M12 21.154q-.69 0-1.201-.463t-.607-1.152h3.616q-.096.69-.607 1.152T12 21.154M12 4q-1.12 0-2.124.426t-1.73 1.14l-.719-.708q.986-.912 2.116-1.385T12 3q2.721 0 4.61 1.89T18.5 9.5q0 1.506-.538 2.605t-1.358 1.956l-.708-.707q.583-.575 1.094-1.543q.51-.967.51-2.311q0-2.3-1.6-3.9T12 4m1.304 11H8.558q-1.417-.929-2.238-2.356T5.5 9.5q0-.52.091-1.08q.092-.562.236-.897L3.023 4.708q-.14-.14-.153-.342q-.012-.2.153-.366q.16-.16.354-.16t.354.16l16.077 16.077q.146.146.156.344q.009.198-.156.364q-.166.165-.357.165t-.357-.165zM8.85 14h3.454l-5.65-5.65q-.058.223-.106.546T6.5 9.5q0 1.35.613 2.525T8.85 14M9 17.77q-.213 0-.357-.144t-.143-.357t.143-.356t.357-.144h6.035q.213 0 .356.144t.144.356t-.144.357t-.356.143z"
+  ></path></svg
+>
+      </button>
+      <a
+        href="https://github.com/hummingbirdui/hummingbird"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-circle btn-subtle-neutral"
+        aria-label="GitHub"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M9.9702 0C4.45694 0 0 4.58333 0 10.2535C0 14.786 2.85571 18.6227 6.81735 19.9806C7.31265 20.0827 7.49408 19.76 7.49408 19.4885C7.49408 19.2508 7.47775 18.436 7.47775 17.5871C4.70429 18.1983 4.12673 16.3648 4.12673 16.3648C3.68102 15.1765 3.02061 14.871 3.02061 14.871C2.11286 14.2429 3.08673 14.2429 3.08673 14.2429C4.09367 14.3108 4.62204 15.2954 4.62204 15.2954C5.51327 16.8571 6.94939 16.4158 7.52714 16.1442C7.60959 15.4821 7.87388 15.0237 8.15449 14.7692C5.94245 14.5315 3.6151 13.6487 3.6151 9.71021C3.6151 8.58979 4.01102 7.67312 4.63837 6.96021C4.53939 6.70562 4.19265 5.65292 4.73755 4.24396C4.73755 4.24396 5.57939 3.97229 7.47755 5.29646C8.29022 5.07201 9.12832 4.95784 9.9702 4.95687C10.812 4.95687 11.6702 5.07583 12.4627 5.29646C14.361 3.97229 15.2029 4.24396 15.2029 4.24396C15.7478 5.65292 15.4008 6.70562 15.3018 6.96021C15.9457 7.67312 16.3253 8.58979 16.3253 9.71021C16.3253 13.6487 13.998 14.5144 11.7694 14.7692C12.1327 15.0917 12.4461 15.7027 12.4461 16.6704C12.4461 18.0454 12.4298 19.149 12.4298 19.4883C12.4298 19.76 12.6114 20.0827 13.1065 19.9808C17.0682 18.6225 19.9239 14.786 19.9239 10.2535C19.9402 4.58333 15.4669 0 9.9702 0Z" fill="currentColor"></path>
+</svg>
+      </a>
+    </div>
+  </div>
+</nav>
+    <nav
+  class="navbar sticky top-[calc(var(--navbar-height)-1px)] z-100 border-b border-subtle bg-default px-6 sm:px-10 lg:hidden"
+>
+  <div class="mx-auto flex w-full max-w-8xl items-center">
+    <button
+      type="button"
+      class="btn btn-circle btn-subtle-neutral shrink-0"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#sidebarOffcanvas"
+      aria-controls="sidebarOffcanvas"
+      aria-label="Open navigation"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 18q-.425 0-.712-.288T3 17t.288-.712T4 16h11q.425 0 .713.288T16 17t-.288.713T15 18zm14.9-1.7l-3.6-3.6q-.3-.3-.3-.7t.3-.7l3.6-3.6q.275-.275.7-.275t.7.275t.275.7t-.275.7L17.4 12l2.9 2.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275M4 13q-.425 0-.712-.288T3 12t.288-.712T4 11h8q.425 0 .713.288T13 12t-.288.713T12 13zm0-5q-.425 0-.712-.288T3 7t.288-.712T4 6h11q.425 0 .713.288T16 7t-.288.713T15 8z"></path></svg>
+    </button>
+    <ol class="breadcrumb breadcrumb-separator-arrow ms-6 flex-nowrap">
+      <li class="breadcrumb-item font-medium text-muted">UI Kit</li>
+      <li class="breadcrumb-item font-medium">Advanced Forms</li>
+    </ol>
+  </div>
+</nav>
+    <div class="px-6 sm:px-10">
+      <div class="mx-auto h-full max-w-8xl lg:grid lg:grid-cols-[15rem_1fr]">
+        <div
+  class="kit-sidebar offcanvas-lg offcanvas-start top-[calc(var(--navbar-height)+53px)] z-1034 w-60 overflow-y-auto lg:sticky lg:top-(--navbar-height) lg:max-h-[calc(100dvh-var(--navbar-height))]"
+  tabindex="-1"
+  id="sidebarOffcanvas"
+  aria-label="Navigation"
+>
+  <button
+    type="button"
+    class="btn btn-icon absolute end-4 top-3 z-10 lg:hidden"
+    data-bs-dismiss="offcanvas"
+    data-bs-target="#sidebarOffcanvas"
+    aria-label="Close"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="0.5" d="m12 13.4l-4.9 4.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7l4.9-4.9l-4.9-4.9q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.9 4.9l4.9-4.9q.275-.275.7-.275t.7.275t.275.7t-.275.7L13.4 12l4.9 4.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275z"></path></svg>
+  </button>
+  <div class="offcanvas-body p-6 lg:py-10 lg:ps-0 lg:pe-10">
+    <div class="w-full">
+        <h2 class="mb-2 text-xs text-subtle uppercase ">Getting started</h2>
+        <div class="list-group w-full gap-0.5 bg-transparent">
+            <a
+              href="../../index.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Overview</a
+            >
+        </div>
+        <h2 class="mb-2 text-xs text-subtle uppercase mt-6">Foundations</h2>
+        <div class="list-group w-full gap-0.5 bg-transparent">
+            <a
+              href="../colors.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Colors</a
+            >
+            <a
+              href="../themes.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Themes</a
+            >
+            <a
+              href="../typography.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Typography</a
+            >
+        </div>
+        <h2 class="mb-2 text-xs text-subtle uppercase mt-6">Components</h2>
+        <div class="list-group w-full gap-0.5 bg-transparent">
+            <a
+              href="basic.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Basic</a
+            >
+            <a
+              href="navigation.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Navigation</a
+            >
+            <a
+              href="overlays.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Overlays</a
+            >
+            <a
+              href="feedback-data.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Feedback &amp; Data</a
+            >
+            <a
+              href="content-layout.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Content &amp; Layout</a
+            >
+            <a
+              href="forms.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm text-default"
+              
+              >Forms</a
+            >
+            <a
+              href="../../pages/components/advanced-forms.html"
+              class="list-group-item list-group-item-action rounded-lg py-2 text-sm active bg-primary-lighter text-primary-dark"
+              aria-current="page"
+              >Advanced Forms</a
+            >
+        </div>
+    </div>
+  </div>
+</div>
+        <main class="min-w-0 xl:grid xl:grid-cols-[1fr_16.75rem]">
+          <div class="min-w-0 py-10 lg:ps-10 xl:pe-10">
+              <h1 class="mb-4 text-4xl">Advanced Forms</h1>
+              <p class="mb-10 text-xl font-light">Searchable selects, date &amp; time pickers, range sliders and file uploaders.</p>
+            <div class="kit-content">
+              
+  <section id="advanced-select" data-toc="Advanced Select">
+    <div class="mb-6">
+  <div class="mb-1 flex items-center justify-between gap-4">
+    <h2 class="mb-0 text-2xl font-semibold">Advanced Select</h2>
+      <a
+        href="https://hbui.dev/docs/forms/advanced-forms/advanced-select"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-sm btn-text-neutral shrink-0"
+        aria-label="Advanced Select documentation"
+      >
+        Docs <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+
+      </a>
+  </div>
+  <p class="mb-0 max-w-3xl text-muted">Advanced select inputs with search and multi-select capabilities.</p>
+</div>
+
+    <h3>Text Input</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<input type="text" class='form-control' id="name" name="name" data-choices="data-choices" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-1" aria-expanded="false" aria-controls="example-code-1" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-1">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-1"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">'form-control'</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"name"</span><span class="sk-1t8gfj"> name</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"name"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>Multiple select input</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<select class="form-select" aria-label="Outlined example with label" data-choices="data-choices" multiple>
+  <option value="">Select organizer...</option>
+  <option>Massachusetts Institute of Technology</option>
+  <option>University of Chicago</option>
+  <option>GSAS Open Labs At Harvard</option>
+  <option>California Institute of Technology</option>
+</select>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-2" aria-expanded="false" aria-controls="example-code-2" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-2">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-2"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select organizer...&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>Massachusetts Institute of Technology&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>University of Chicago&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>GSAS Open Labs At Harvard&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>California Institute of Technology&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Single select input</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<select class="form-select" aria-label="Outlined example with label" data-choices="data-choices" select-one>
+  <option value="">Select organizer...</option>
+  <option>Massachusetts Institute of Technology</option>
+  <option>University of Chicago</option>
+  <option>GSAS Open Labs At Harvard</option>
+  <option>California Institute of Technology</option>
+</select>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-3" aria-expanded="false" aria-controls="example-code-3" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-3">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-3"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> select-one</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select organizer...&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>Massachusetts Institute of Technology&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>University of Chicago&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>GSAS Open Labs At Harvard&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>California Institute of Technology&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Sizes</h3>
+<div class="kit-example">
+  <div class="kit-example-preview grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+<select class="form-select form-select-sm" aria-label="Outlined example with label" data-choices="data-choices" select-one>
+  <option value="">Select option</option>
+  <option value="1">One</option>
+  <option value="2">Two</option>
+  <option value="3">Three</option>
+  <option value="4">Four</option>
+</select>
+<select class="form-select" aria-label="Outlined example with label" data-choices="data-choices" select-one>
+  <option value="">Select option</option>
+  <option value="1">One</option>
+  <option value="2">Two</option>
+  <option value="3">Three</option>
+  <option value="4">Four</option>
+</select>
+<select class="form-select form-select-lg" aria-label="Outlined example with label" data-choices="data-choices" select-one>
+  <option value="">Select option</option>
+  <option value="1">One</option>
+  <option value="2">Two</option>
+  <option value="3">Three</option>
+  <option value="4">Four</option>
+</select>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-4" aria-expanded="false" aria-controls="example-code-4" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-4">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-4"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select form-select-sm"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> select-one</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select option&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"1"</span><span class="sk-140thh">>One&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"2"</span><span class="sk-140thh">>Two&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"3"</span><span class="sk-140thh">>Three&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"4"</span><span class="sk-140thh">>Four&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> select-one</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select option&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"1"</span><span class="sk-140thh">>One&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"2"</span><span class="sk-140thh">>Two&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"3"</span><span class="sk-140thh">>Three&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"4"</span><span class="sk-140thh">>Four&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select form-select-lg"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> select-one</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select option&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"1"</span><span class="sk-140thh">>One&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"2"</span><span class="sk-140thh">>Two&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"3"</span><span class="sk-140thh">>Three&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"4"</span><span class="sk-140thh">>Four&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Floating Labels</h3>
+<div class="kit-example">
+  <div class="kit-example-preview grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="form-floating form-field">
+  <select class="form-select" aria-label="Filled floating label example" data-choices="data-choices" multiple>
+    <option value="">Select option</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+  </select>
+  <label class="form-label" for="floatingInput">Options</label>
+</div>
+<div class="form-floating form-field">
+  <select class="form-select-fill" aria-label="Filled floating label example" data-choices="data-choices" multiple>
+    <option value="">Select option</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+  </select>
+  <label class="form-label" for="floatingInput">Options</label>
+</div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-5" aria-expanded="false" aria-controls="example-code-5" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-5">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-5"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-floating form-field"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Filled floating label example"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select option&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"1"</span><span class="sk-140thh">>One&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"2"</span><span class="sk-140thh">>Two&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"3"</span><span class="sk-140thh">>Three&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">label</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-label"</span><span class="sk-1t8gfj"> for</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"floatingInput"</span><span class="sk-140thh">>Options&#x3C;/</span><span class="sk-17hn0y">label</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-floating form-field"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select-fill"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Filled floating label example"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select option&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"1"</span><span class="sk-140thh">>One&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"2"</span><span class="sk-140thh">>Two&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"3"</span><span class="sk-140thh">>Three&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">label</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-label"</span><span class="sk-1t8gfj"> for</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"floatingInput"</span><span class="sk-140thh">>Options&#x3C;/</span><span class="sk-17hn0y">label</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Disabled</h3>
+<div class="kit-example">
+  <div class="kit-example-preview grid grid-cols-1 sm:grid-cols-2 gap-3">
+<select class="form-select" aria-label="Outlined example with label" data-choices="data-choices" multiple disabled>
+  <option value="">Select</option>
+  <option selected>preset-1</option>
+  <option>preset-2</option>
+  <option>preset-3</option>
+  <option>preset-4</option>
+</select>
+<select class="form-select-fill" aria-label="Outlined example with label" data-choices="data-choices" multiple disabled>
+  <option value="">Select</option>
+  <option selected>preset-1</option>
+  <option>preset-2</option>
+  <option>preset-3</option>
+  <option>preset-4</option>
+</select>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-6" aria-expanded="false" aria-controls="example-code-6" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-6">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-6"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-1t8gfj"> disabled</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> selected</span><span class="sk-140thh">>preset-1&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-2&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-3&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-4&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select-fill"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-1t8gfj"> disabled</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> selected</span><span class="sk-140thh">>preset-1&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-2&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-3&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-4&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Validation</h3>
+<div class="kit-example">
+  <div class="kit-example-preview grid grid-cols-2 gap-3">
+<select class="form-select is-valid" aria-label="Outlined example with label" data-choices="data-choices" multiple>
+  <option value="">Select</option>
+  <option>preset-1</option>
+  <option>preset-2</option>
+  <option>preset-3</option>
+  <option>preset-4</option>
+</select>
+<select class="form-select-fill is-valid" aria-label="Outlined example with label" data-choices="data-choices" multiple>
+  <option value="">Select</option>
+  <option>preset-1</option>
+  <option>preset-2</option>
+  <option>preset-3</option>
+  <option>preset-4</option>
+</select>
+<select class="form-select is-invalid" aria-label="Outlined example with label" data-choices="data-choices" multiple>
+  <option value="">Select</option>
+  <option>preset-1</option>
+  <option>preset-2</option>
+  <option>preset-3</option>
+  <option>preset-4</option>
+</select>
+<select class="form-select-fill is-invalid" aria-label="Outlined example with label" data-choices="data-choices" multiple>
+  <option value="">Select</option>
+  <option>preset-1</option>
+  <option>preset-2</option>
+  <option>preset-3</option>
+  <option>preset-4</option>
+</select>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-7" aria-expanded="false" aria-controls="example-code-7" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-7">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-7"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select is-valid"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-1&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-2&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-3&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-4&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select-fill is-valid"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-1&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-2&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-3&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-4&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select is-invalid"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-1&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-2&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-3&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-4&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">select</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-select-fill is-invalid"</span><span class="sk-1t8gfj"> aria-label</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"Outlined example with label"</span><span class="sk-1t8gfj"> data-choices</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"data-choices"</span><span class="sk-1t8gfj"> multiple</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-1t8gfj"> value</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">""</span><span class="sk-140thh">>Select&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-1&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-2&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-3&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">option</span><span class="sk-140thh">>preset-4&#x3C;/</span><span class="sk-17hn0y">option</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">select</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>  </section>
+
+  <section id="date-time-picker" data-toc="Date & Time picker">
+    <div class="mb-6">
+  <div class="mb-1 flex items-center justify-between gap-4">
+    <h2 class="mb-0 text-2xl font-semibold">Date &amp; Time picker</h2>
+      <a
+        href="https://hbui.dev/docs/forms/advanced-forms/date-time-picker"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-sm btn-text-neutral shrink-0"
+        aria-label="Date &amp; Time picker documentation"
+      >
+        Docs <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+
+      </a>
+  </div>
+  <p class="mb-0 max-w-3xl text-muted">A simple and customizable date-time picker built with flatpickr.js, offering clean UI, easy setup, and precise date and time selection.</p>
+</div>
+
+    <h3>Date picker</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<input id="datepicker" type="text" class="form-control" placeholder="dd-mm-yyyy" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-8" aria-expanded="false" aria-controls="example-code-8" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-8">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-8"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"datepicker"</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dd-mm-yyyy"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>Time picker</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<input id="timepicker" type="text" class="form-control" placeholder="hh:mm" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-9" aria-expanded="false" aria-controls="example-code-9" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-9">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-9"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"timepicker"</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"hh:mm"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>Date Time picker</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<input id="datetimepicker" type="text" class="form-control" placeholder="dd-mm-yyyy hh:mm" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-10" aria-expanded="false" aria-controls="example-code-10" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-10">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-10"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"datetimepicker"</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dd-mm-yyyy hh:mm"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>Date Range picker</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<input id="rangepicker" type="text" class="form-control" placeholder="d-m-y to d-m-y" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-11" aria-expanded="false" aria-controls="example-code-11" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-11">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-11"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"rangepicker"</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"d-m-y to d-m-y"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>Multiple dates</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<input id="multiple-dates" type="text" class="form-control" placeholder="dd-mm-yyyy" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-12" aria-expanded="false" aria-controls="example-code-12" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-12">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-12"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"multiple-dates"</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dd-mm-yyyy"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>Disabled dates</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<input id="disabled-dates" type="text" class="form-control" placeholder="dd-mm-yyyy" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-13" aria-expanded="false" aria-controls="example-code-13" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-13">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-13"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"disabled-dates"</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dd-mm-yyyy"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>Highlight weekends</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<input id="highlight-weekend" type="text" class="form-control" placeholder="dd-mm-yyyy" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-14" aria-expanded="false" aria-controls="example-code-14" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-14">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-14"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"highlight-weekend"</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dd-mm-yyyy"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>Display week numbers</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<input id="display-weeknumbers" type="text" class="form-control" placeholder="dd-mm-yyyy" />
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-15" aria-expanded="false" aria-controls="example-code-15" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-15">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-15"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"display-weeknumbers"</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dd-mm-yyyy"</span><span class="sk-140thh"> /></span></span></code></pre></div></div>
+</div>
+    <h3>External elements</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<div id="external-el" class="input-group-icon">
+  <input type="text" class="form-control" placeholder="dd-mm-yyyy" data-input />
+  <svg class="form-control-icon-end" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V3q0-.425.288-.712T7 2t.713.288T8 3v1h8V3q0-.425.288-.712T17 2t.713.288T18 3v1h1q.825 0 1.413.588T21 6v14q0 .825-.587 1.413T19 22zm0-2h14V10H5zM5 8h14V6H5zm0 0V6z"/></svg>
+</div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-16" aria-expanded="false" aria-controls="example-code-16" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-16">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-16"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"external-el"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"input-group-icon"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dd-mm-yyyy"</span><span class="sk-1t8gfj"> data-input</span><span class="sk-140thh"> /></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">svg</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control-icon-end"</span><span class="sk-1t8gfj"> xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span><span class="sk-1t8gfj"> width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span><span class="sk-1t8gfj"> height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span><span class="sk-1t8gfj"> viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 24 24"</span><span class="sk-140thh">>&#x3C;</span><span class="sk-17hn0y">path</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-1t8gfj"> d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V3q0-.425.288-.712T7 2t.713.288T8 3v1h8V3q0-.425.288-.712T17 2t.713.288T18 3v1h1q.825 0 1.413.588T21 6v14q0 .825-.587 1.413T19 22zm0-2h14V10H5zM5 8h14V6H5zm0 0V6z"</span><span class="sk-140thh">/>&#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Inline Calendar</h3>
+<div class="kit-example">
+  <div class="kit-example-preview mx-auto max-w-98">
+<div id="inline-calendar-el" class="input-group-icon">
+  <input type="text" class="form-control" placeholder="dd-mm-yyyy" data-input />
+  <svg class="form-control-icon-end" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V3q0-.425.288-.712T7 2t.713.288T8 3v1h8V3q0-.425.288-.712T17 2t.713.288T18 3v1h1q.825 0 1.413.588T21 6v14q0 .825-.587 1.413T19 22zm0-2h14V10H5zM5 8h14V6H5zm0 0V6z"/></svg>
+</div>
+<div id="datepicker-inline"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-17" aria-expanded="false" aria-controls="example-code-17" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-17">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-17"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"inline-calendar-el"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"input-group-icon"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">input</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control"</span><span class="sk-1t8gfj"> placeholder</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dd-mm-yyyy"</span><span class="sk-1t8gfj"> data-input</span><span class="sk-140thh"> /></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">svg</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"form-control-icon-end"</span><span class="sk-1t8gfj"> xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span><span class="sk-1t8gfj"> width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span><span class="sk-1t8gfj"> height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span><span class="sk-1t8gfj"> viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 24 24"</span><span class="sk-140thh">>&#x3C;</span><span class="sk-17hn0y">path</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-1t8gfj"> d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V3q0-.425.288-.712T7 2t.713.288T8 3v1h8V3q0-.425.288-.712T17 2t.713.288T18 3v1h1q.825 0 1.413.588T21 6v14q0 .825-.587 1.413T19 22zm0-2h14V10H5zM5 8h14V6H5zm0 0V6z"</span><span class="sk-140thh">/>&#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> id</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"datepicker-inline"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>  </section>
+
+  <section id="advanced-range" data-toc="Advanced Range Slider">
+    <div class="mb-6">
+  <div class="mb-1 flex items-center justify-between gap-4">
+    <h2 class="mb-0 text-2xl font-semibold">Advanced Range Slider</h2>
+      <a
+        href="https://hbui.dev/docs/forms/advanced-forms/advanced-range"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-sm btn-text-neutral shrink-0"
+        aria-label="Advanced Range Slider documentation"
+      >
+        Docs <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+
+      </a>
+  </div>
+  <p class="mb-0 max-w-3xl text-muted">A lightweight range slider with advanced features for better user experience.</p>
+</div>
+
+    <h3>Basic Example</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<div data-nouislider="basic-example"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-18" aria-expanded="false" aria-controls="example-code-18" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-18">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-18"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"basic-example"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Single Handle</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<div data-nouislider="single-handle"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-19" aria-expanded="false" aria-controls="example-code-19" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-19">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-19"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"single-handle"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Steps</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<div data-nouislider="steps-slider"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-20" aria-expanded="false" aria-controls="example-code-20" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-20">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-20"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"steps-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>With Tooltips</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<div data-nouislider="with-tooltips"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-21" aria-expanded="false" aria-controls="example-code-21" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-21">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-21"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"with-tooltips"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Vertical Slider</h3>
+<div class="kit-example">
+  <div class="kit-example-preview h-80 flex justify-center">
+<div data-nouislider="vertical-slider" class="h-64"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-22" aria-expanded="false" aria-controls="example-code-22" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-22">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-22"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"vertical-slider"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"h-64"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Pips</h3>
+<div class="kit-example">
+  <div class="kit-example-preview pb-18">
+<div data-nouislider="pips-slider"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-23" aria-expanded="false" aria-controls="example-code-23" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-23">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-23"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"pips-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Sizes</h3>
+<div class="kit-example">
+  <div class="kit-example-preview flex flex-col gap-8">
+<div class="advanced-range-sm" data-nouislider="size-variant"></div>
+<div data-nouislider="size-variant"></div>
+<div class="advanced-range-lg" data-nouislider="size-variant"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-24" aria-expanded="false" aria-controls="example-code-24" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-24">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-24"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"advanced-range-sm"</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"size-variant"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"size-variant"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"advanced-range-lg"</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"size-variant"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Colors</h3>
+<div class="kit-example">
+  <div class="kit-example-preview flex flex-col gap-8">
+<div data-nouislider="color-slider"></div>
+<div class="advanced-range-secondary" data-nouislider="color-slider"></div>
+<div class="advanced-range-info" data-nouislider="color-slider"></div>
+<div class="advanced-range-success" data-nouislider="color-slider"></div>
+<div class="advanced-range-warning" data-nouislider="color-slider"></div>
+<div class="advanced-range-danger" data-nouislider="color-slider"></div>
+<div class="advanced-range-neutral" data-nouislider="color-slider"></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-25" aria-expanded="false" aria-controls="example-code-25" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-25">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-25"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"color-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"advanced-range-secondary"</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"color-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"advanced-range-info"</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"color-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"advanced-range-success"</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"color-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"advanced-range-warning"</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"color-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"advanced-range-danger"</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"color-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"advanced-range-neutral"</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"color-slider"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Disabled Slider</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<div data-nouislider="disabled-slider" disabled></div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-26" aria-expanded="false" aria-controls="example-code-26" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-26">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-26"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-nouislider</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"disabled-slider"</span><span class="sk-1t8gfj"> disabled</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>  </section>
+
+  <section id="file-uploader" data-toc="File Uploader">
+    <div class="mb-6">
+  <div class="mb-1 flex items-center justify-between gap-4">
+    <h2 class="mb-0 text-2xl font-semibold">File Uploader</h2>
+      <a
+        href="https://hbui.dev/docs/forms/advanced-forms/file-uploader"
+        target="_blank"
+        rel="noopener"
+        class="btn btn-sm btn-text-neutral shrink-0"
+        aria-label="File Uploader documentation"
+      >
+        Docs <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+
+      </a>
+  </div>
+  <p class="mb-0 max-w-3xl text-muted">A customizable file uploader built with Tailwind CSS and Dropzone.js, supporting drag-and-drop uploads, file previews, and single or multiple file handling.</p>
+</div>
+
+    <h3>List preview</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<form action="/api/upload" class="dropzone" data-dropzone="dropzone-list-preview">
+  <div class="dz-message">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M4.25 17.5C3.91667 17.5 3.625 17.375 3.375 17.125C3.125 16.875 3 16.5833 3 16.25V3.75C3 3.41667 3.125 3.125 3.375 2.875C3.625 2.625 3.91667 2.5 4.25 2.5H12.1458C12.3264 2.5 12.4757 2.55903 12.5937 2.67708C12.7118 2.79514 12.7708 2.94444 12.7708 3.125C12.7708 3.30556 12.7118 3.45486 12.5937 3.57292C12.4757 3.69097 12.3264 3.75 12.1458 3.75H4.25V16.25H16.75V8.375C16.75 8.19444 16.809 8.04514 16.9271 7.92708C17.0451 7.80903 17.1944 7.75 17.375 7.75C17.5556 7.75 17.7049 7.80903 17.8229 7.92708C17.941 8.04514 18 8.19444 18 8.375V16.25C18 16.5833 17.875 16.875 17.625 17.125C17.375 17.375 17.0833 17.5 16.75 17.5H4.25ZM15.7083 7.125C15.5278 7.125 15.3785 7.06597 15.2604 6.94792C15.1424 6.82986 15.0833 6.68056 15.0833 6.5V5.4375H14.0208C13.8403 5.4375 13.691 5.37847 13.5729 5.26042C13.4549 5.14236 13.3958 4.99306 13.3958 4.8125C13.3958 4.63194 13.4549 4.48264 13.5729 4.36458C13.691 4.24653 13.8403 4.1875 14.0208 4.1875H15.0833V3.125C15.0833 2.94444 15.1424 2.79514 15.2604 2.67708C15.3785 2.55903 15.5278 2.5 15.7083 2.5C15.8889 2.5 16.0382 2.55903 16.1562 2.67708C16.2743 2.79514 16.3333 2.94444 16.3333 3.125V4.1875H17.3958C17.5764 4.1875 17.7257 4.24653 17.8437 4.36458C17.9618 4.48264 18.0208 4.63194 18.0208 4.8125C18.0208 4.99306 17.9618 5.14236 17.8437 5.26042C17.7257 5.37847 17.5764 5.4375 17.3958 5.4375H16.3333V6.5C16.3333 6.68056 16.2743 6.82986 16.1562 6.94792C16.0382 7.06597 15.8889 7.125 15.7083 7.125ZM6.14583 14.125H14.875C15.0139 14.125 15.1111 14.0694 15.1667 13.9583C15.2222 13.8472 15.2083 13.7361 15.125 13.625L12.75 10.4583C12.6806 10.375 12.5972 10.3333 12.5 10.3333C12.4028 10.3333 12.3194 10.375 12.25 10.4583L9.85417 13.6042L8.14583 11.3542C8.07639 11.2708 7.99305 11.2292 7.89583 11.2292C7.79861 11.2292 7.71528 11.2708 7.64583 11.3542L5.89583 13.625C5.82639 13.7361 5.82292 13.8472 5.88542 13.9583C5.94792 14.0694 6.03472 14.125 6.14583 14.125ZM4.25 8.375V16.25V3.75V6.60417C4.25 6.78472 4.25 6.93403 4.25 7.05208C4.25 7.17014 4.25 7.22917 4.25 7.22917V7.75C4.25 7.93056 4.25 8.07986 4.25 8.19792C4.25 8.31597 4.25 8.375 4.25 8.375Z"
+          fill="currentColor"></path>
+      </svg>
+      <p class="mb-0 text-xs">
+        <span>Drop files here</span>
+        <span class="mx-1 text-subtle">or</span>
+        <span class="text-primary">browse from device</span>
+      </p>
+    </div>
+  </div>
+</form>
+
+<div data-dz-preview="dz-list-preview" class="dz-list-preview">
+  <div class="dz-preview-template hidden">
+    <div  class="dz-preview dz-file-preview">
+      <div class="dz-image">
+        <img src="../../images/file-icon.svg" data-dz-thumbnail />
+      </div>
+      <div class="dz-file-info">
+        <span class="dz-filename" data-dz-name></span>
+        <span class="dz-size text-xs" data-dz-size></span>
+      </div>
+      <button data-dz-remove type="button" class='btn btn-icon btn-sm'>
+        <svg width="10" height="10" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.04423 11.131L2.55172 17.623C2.26206 17.913 1.91089 18.0547 1.49822 18.048C1.08522 18.0417 0.733892 17.8937 0.444225 17.604C0.154558 17.3143 0.00972484 16.9598 0.00972484 16.5405C0.00972484 16.1212 0.154558 15.7667 0.444225 15.477L6.91722 9.004L0.425225 2.5615C0.135225 2.27184 -0.00644195 1.91733 0.000224719 1.498C0.00655805 1.079 0.154558 0.724667 0.444225 0.435001C0.733892 0.145001 1.08839 0 1.50772 0C1.92706 0 2.28156 0.145001 2.57123 0.435001L9.04423 6.927L15.4867 0.435001C15.7764 0.145001 16.1276 0 16.5402 0C16.9532 0 17.3046 0.145001 17.5942 0.435001C17.9046 0.745001 18.0597 1.1045 18.0597 1.5135C18.0597 1.9225 17.9046 2.27184 17.5942 2.5615L11.1212 9.004L17.6132 15.4965C17.9032 15.7862 18.0482 16.1373 18.0482 16.55C18.0482 16.963 17.9032 17.3143 17.6132 17.604C17.3032 17.9143 16.9437 18.0695 16.5347 18.0695C16.1257 18.0695 15.7764 17.9143 15.4867 17.604L9.04423 11.131Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-27" aria-expanded="false" aria-controls="example-code-27" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-27">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-27"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">form</span><span class="sk-1t8gfj"> action</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/api/upload"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone"</span><span class="sk-1t8gfj"> data-dropzone</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone-list-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-message"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"flex flex-col sm:flex-row items-center justify-center gap-2"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">svg</span></span>
+<span class="line"><span class="sk-1t8gfj">        width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 20 20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span></span>
+<span class="line"><span class="sk-1t8gfj">        xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span></span>
+<span class="line"><span class="sk-140thh">      ></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">path</span></span>
+<span class="line"><span class="sk-1t8gfj">          d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M4.25 17.5C3.91667 17.5 3.625 17.375 3.375 17.125C3.125 16.875 3 16.5833 3 16.25V3.75C3 3.41667 3.125 3.125 3.375 2.875C3.625 2.625 3.91667 2.5 4.25 2.5H12.1458C12.3264 2.5 12.4757 2.55903 12.5937 2.67708C12.7118 2.79514 12.7708 2.94444 12.7708 3.125C12.7708 3.30556 12.7118 3.45486 12.5937 3.57292C12.4757 3.69097 12.3264 3.75 12.1458 3.75H4.25V16.25H16.75V8.375C16.75 8.19444 16.809 8.04514 16.9271 7.92708C17.0451 7.80903 17.1944 7.75 17.375 7.75C17.5556 7.75 17.7049 7.80903 17.8229 7.92708C17.941 8.04514 18 8.19444 18 8.375V16.25C18 16.5833 17.875 16.875 17.625 17.125C17.375 17.375 17.0833 17.5 16.75 17.5H4.25ZM15.7083 7.125C15.5278 7.125 15.3785 7.06597 15.2604 6.94792C15.1424 6.82986 15.0833 6.68056 15.0833 6.5V5.4375H14.0208C13.8403 5.4375 13.691 5.37847 13.5729 5.26042C13.4549 5.14236 13.3958 4.99306 13.3958 4.8125C13.3958 4.63194 13.4549 4.48264 13.5729 4.36458C13.691 4.24653 13.8403 4.1875 14.0208 4.1875H15.0833V3.125C15.0833 2.94444 15.1424 2.79514 15.2604 2.67708C15.3785 2.55903 15.5278 2.5 15.7083 2.5C15.8889 2.5 16.0382 2.55903 16.1562 2.67708C16.2743 2.79514 16.3333 2.94444 16.3333 3.125V4.1875H17.3958C17.5764 4.1875 17.7257 4.24653 17.8437 4.36458C17.9618 4.48264 18.0208 4.63194 18.0208 4.8125C18.0208 4.99306 17.9618 5.14236 17.8437 5.26042C17.7257 5.37847 17.5764 5.4375 17.3958 5.4375H16.3333V6.5C16.3333 6.68056 16.2743 6.82986 16.1562 6.94792C16.0382 7.06597 15.8889 7.125 15.7083 7.125ZM6.14583 14.125H14.875C15.0139 14.125 15.1111 14.0694 15.1667 13.9583C15.2222 13.8472 15.2083 13.7361 15.125 13.625L12.75 10.4583C12.6806 10.375 12.5972 10.3333 12.5 10.3333C12.4028 10.3333 12.3194 10.375 12.25 10.4583L9.85417 13.6042L8.14583 11.3542C8.07639 11.2708 7.99305 11.2292 7.89583 11.2292C7.79861 11.2292 7.71528 11.2708 7.64583 11.3542L5.89583 13.625C5.82639 13.7361 5.82292 13.8472 5.88542 13.9583C5.94792 14.0694 6.03472 14.125 6.14583 14.125ZM4.25 8.375V16.25V3.75V6.60417C4.25 6.78472 4.25 6.93403 4.25 7.05208C4.25 7.17014 4.25 7.22917 4.25 7.22917V7.75C4.25 7.93056 4.25 8.07986 4.25 8.19792C4.25 8.31597 4.25 8.375 4.25 8.375Z"</span></span>
+<span class="line"><span class="sk-1t8gfj">          fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">path</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">p</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"mb-0 text-xs"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-140thh">>Drop files here&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"mx-1 text-subtle"</span><span class="sk-140thh">>or&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text-primary"</span><span class="sk-140thh">>browse from device&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">p</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">form</span><span class="sk-140thh">></span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-dz-preview</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-list-preview"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-list-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-preview-template hidden"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj">  class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-preview dz-file-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-image"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">img</span><span class="sk-1t8gfj"> src</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/images/file-icon.svg"</span><span class="sk-1t8gfj"> data-dz-thumbnail</span><span class="sk-140thh"> /></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-file-info"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-filename"</span><span class="sk-1t8gfj"> data-dz-name</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-size text-xs"</span><span class="sk-1t8gfj"> data-dz-size</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">button</span><span class="sk-1t8gfj"> data-dz-remove</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"button"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">'btn btn-icon btn-sm'</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">svg</span><span class="sk-1t8gfj"> width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"10"</span><span class="sk-1t8gfj"> height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"10"</span><span class="sk-1t8gfj"> viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 19 19"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span><span class="sk-1t8gfj"> xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">          &#x3C;</span><span class="sk-17hn0y">path</span><span class="sk-1t8gfj"> d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M9.04423 11.131L2.55172 17.623C2.26206 17.913 1.91089 18.0547 1.49822 18.048C1.08522 18.0417 0.733892 17.8937 0.444225 17.604C0.154558 17.3143 0.00972484 16.9598 0.00972484 16.5405C0.00972484 16.1212 0.154558 15.7667 0.444225 15.477L6.91722 9.004L0.425225 2.5615C0.135225 2.27184 -0.00644195 1.91733 0.000224719 1.498C0.00655805 1.079 0.154558 0.724667 0.444225 0.435001C0.733892 0.145001 1.08839 0 1.50772 0C1.92706 0 2.28156 0.145001 2.57123 0.435001L9.04423 6.927L15.4867 0.435001C15.7764 0.145001 16.1276 0 16.5402 0C16.9532 0 17.3046 0.145001 17.5942 0.435001C17.9046 0.745001 18.0597 1.1045 18.0597 1.5135C18.0597 1.9225 17.9046 2.27184 17.5942 2.5615L11.1212 9.004L17.6132 15.4965C17.9032 15.7862 18.0482 16.1373 18.0482 16.55C18.0482 16.963 17.9032 17.3143 17.6132 17.604C17.3032 17.9143 16.9437 18.0695 16.5347 18.0695C16.1257 18.0695 15.7764 17.9143 15.4867 17.604L9.04423 11.131Z"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">/></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">button</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Thumbnail preview</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<form action="/api/upload" class="dropzone" data-dropzone="dropzone-thumbnail-preview">
+  <div class="dz-message">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M4.25 17.5C3.91667 17.5 3.625 17.375 3.375 17.125C3.125 16.875 3 16.5833 3 16.25V3.75C3 3.41667 3.125 3.125 3.375 2.875C3.625 2.625 3.91667 2.5 4.25 2.5H12.1458C12.3264 2.5 12.4757 2.55903 12.5937 2.67708C12.7118 2.79514 12.7708 2.94444 12.7708 3.125C12.7708 3.30556 12.7118 3.45486 12.5937 3.57292C12.4757 3.69097 12.3264 3.75 12.1458 3.75H4.25V16.25H16.75V8.375C16.75 8.19444 16.809 8.04514 16.9271 7.92708C17.0451 7.80903 17.1944 7.75 17.375 7.75C17.5556 7.75 17.7049 7.80903 17.8229 7.92708C17.941 8.04514 18 8.19444 18 8.375V16.25C18 16.5833 17.875 16.875 17.625 17.125C17.375 17.375 17.0833 17.5 16.75 17.5H4.25ZM15.7083 7.125C15.5278 7.125 15.3785 7.06597 15.2604 6.94792C15.1424 6.82986 15.0833 6.68056 15.0833 6.5V5.4375H14.0208C13.8403 5.4375 13.691 5.37847 13.5729 5.26042C13.4549 5.14236 13.3958 4.99306 13.3958 4.8125C13.3958 4.63194 13.4549 4.48264 13.5729 4.36458C13.691 4.24653 13.8403 4.1875 14.0208 4.1875H15.0833V3.125C15.0833 2.94444 15.1424 2.79514 15.2604 2.67708C15.3785 2.55903 15.5278 2.5 15.7083 2.5C15.8889 2.5 16.0382 2.55903 16.1562 2.67708C16.2743 2.79514 16.3333 2.94444 16.3333 3.125V4.1875H17.3958C17.5764 4.1875 17.7257 4.24653 17.8437 4.36458C17.9618 4.48264 18.0208 4.63194 18.0208 4.8125C18.0208 4.99306 17.9618 5.14236 17.8437 5.26042C17.7257 5.37847 17.5764 5.4375 17.3958 5.4375H16.3333V6.5C16.3333 6.68056 16.2743 6.82986 16.1562 6.94792C16.0382 7.06597 15.8889 7.125 15.7083 7.125ZM6.14583 14.125H14.875C15.0139 14.125 15.1111 14.0694 15.1667 13.9583C15.2222 13.8472 15.2083 13.7361 15.125 13.625L12.75 10.4583C12.6806 10.375 12.5972 10.3333 12.5 10.3333C12.4028 10.3333 12.3194 10.375 12.25 10.4583L9.85417 13.6042L8.14583 11.3542C8.07639 11.2708 7.99305 11.2292 7.89583 11.2292C7.79861 11.2292 7.71528 11.2708 7.64583 11.3542L5.89583 13.625C5.82639 13.7361 5.82292 13.8472 5.88542 13.9583C5.94792 14.0694 6.03472 14.125 6.14583 14.125ZM4.25 8.375V16.25V3.75V6.60417C4.25 6.78472 4.25 6.93403 4.25 7.05208C4.25 7.17014 4.25 7.22917 4.25 7.22917V7.75C4.25 7.93056 4.25 8.07986 4.25 8.19792C4.25 8.31597 4.25 8.375 4.25 8.375Z"
+          fill="currentColor"></path>
+      </svg>
+      <p class="mb-0 text-xs">
+        <span>Drop files here</span>
+        <span class="mx-1 text-subtle">or</span>
+        <span class="text-primary">browse from device</span>
+      </p>
+    </div>
+  </div>
+</form>
+
+<div data-dz-preview="dz-thumbnail-preview" class="dz-thumbnail-preview">
+  <div class="dz-preview-template hidden">
+    <div class="dz-preview dz-file-preview">
+      <div class="dz-image">
+        <img src="../../images/file-icon.svg" data-dz-thumbnail />
+      </div>
+      <button data-dz-remove class="dz-file-remove">
+        <svg width="9" height="8" viewBox="0 0 9 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.39766 4.34995L2.64766 6.09995C2.59766 6.14995 2.53932 6.17495 2.47266 6.17495C2.40599 6.17495 2.34766 6.14995 2.29766 6.09995C2.24766 6.04995 2.22266 5.99162 2.22266 5.92495C2.22266 5.85828 2.24766 5.79995 2.29766 5.74995L4.04766 3.99995L2.29766 2.24995C2.24766 2.19995 2.22266 2.14162 2.22266 2.07495C2.22266 2.00828 2.24766 1.94995 2.29766 1.89995C2.34766 1.84995 2.40599 1.82495 2.47266 1.82495C2.53932 1.82495 2.59766 1.84995 2.64766 1.89995L4.39766 3.64995L6.14766 1.89995C6.19766 1.84995 6.25599 1.82495 6.32266 1.82495C6.38932 1.82495 6.44766 1.84995 6.49766 1.89995C6.54766 1.94995 6.57266 2.00828 6.57266 2.07495C6.57266 2.14162 6.54766 2.19995 6.49766 2.24995L4.74766 3.99995L6.49766 5.74995C6.54766 5.79995 6.57266 5.85828 6.57266 5.92495C6.57266 5.99162 6.54766 6.04995 6.49766 6.09995C6.44766 6.14995 6.38932 6.17495 6.32266 6.17495C6.25599 6.17495 6.19766 6.14995 6.14766 6.09995L4.39766 4.34995Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-28" aria-expanded="false" aria-controls="example-code-28" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-28">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-28"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">form</span><span class="sk-1t8gfj"> action</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/api/upload"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone"</span><span class="sk-1t8gfj"> data-dropzone</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone-thumbnail-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-message"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"flex flex-col sm:flex-row items-center justify-center gap-2"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">svg</span></span>
+<span class="line"><span class="sk-1t8gfj">        width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 20 20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span></span>
+<span class="line"><span class="sk-1t8gfj">        xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span></span>
+<span class="line"><span class="sk-140thh">      ></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">path</span></span>
+<span class="line"><span class="sk-1t8gfj">          d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M4.25 17.5C3.91667 17.5 3.625 17.375 3.375 17.125C3.125 16.875 3 16.5833 3 16.25V3.75C3 3.41667 3.125 3.125 3.375 2.875C3.625 2.625 3.91667 2.5 4.25 2.5H12.1458C12.3264 2.5 12.4757 2.55903 12.5937 2.67708C12.7118 2.79514 12.7708 2.94444 12.7708 3.125C12.7708 3.30556 12.7118 3.45486 12.5937 3.57292C12.4757 3.69097 12.3264 3.75 12.1458 3.75H4.25V16.25H16.75V8.375C16.75 8.19444 16.809 8.04514 16.9271 7.92708C17.0451 7.80903 17.1944 7.75 17.375 7.75C17.5556 7.75 17.7049 7.80903 17.8229 7.92708C17.941 8.04514 18 8.19444 18 8.375V16.25C18 16.5833 17.875 16.875 17.625 17.125C17.375 17.375 17.0833 17.5 16.75 17.5H4.25ZM15.7083 7.125C15.5278 7.125 15.3785 7.06597 15.2604 6.94792C15.1424 6.82986 15.0833 6.68056 15.0833 6.5V5.4375H14.0208C13.8403 5.4375 13.691 5.37847 13.5729 5.26042C13.4549 5.14236 13.3958 4.99306 13.3958 4.8125C13.3958 4.63194 13.4549 4.48264 13.5729 4.36458C13.691 4.24653 13.8403 4.1875 14.0208 4.1875H15.0833V3.125C15.0833 2.94444 15.1424 2.79514 15.2604 2.67708C15.3785 2.55903 15.5278 2.5 15.7083 2.5C15.8889 2.5 16.0382 2.55903 16.1562 2.67708C16.2743 2.79514 16.3333 2.94444 16.3333 3.125V4.1875H17.3958C17.5764 4.1875 17.7257 4.24653 17.8437 4.36458C17.9618 4.48264 18.0208 4.63194 18.0208 4.8125C18.0208 4.99306 17.9618 5.14236 17.8437 5.26042C17.7257 5.37847 17.5764 5.4375 17.3958 5.4375H16.3333V6.5C16.3333 6.68056 16.2743 6.82986 16.1562 6.94792C16.0382 7.06597 15.8889 7.125 15.7083 7.125ZM6.14583 14.125H14.875C15.0139 14.125 15.1111 14.0694 15.1667 13.9583C15.2222 13.8472 15.2083 13.7361 15.125 13.625L12.75 10.4583C12.6806 10.375 12.5972 10.3333 12.5 10.3333C12.4028 10.3333 12.3194 10.375 12.25 10.4583L9.85417 13.6042L8.14583 11.3542C8.07639 11.2708 7.99305 11.2292 7.89583 11.2292C7.79861 11.2292 7.71528 11.2708 7.64583 11.3542L5.89583 13.625C5.82639 13.7361 5.82292 13.8472 5.88542 13.9583C5.94792 14.0694 6.03472 14.125 6.14583 14.125ZM4.25 8.375V16.25V3.75V6.60417C4.25 6.78472 4.25 6.93403 4.25 7.05208C4.25 7.17014 4.25 7.22917 4.25 7.22917V7.75C4.25 7.93056 4.25 8.07986 4.25 8.19792C4.25 8.31597 4.25 8.375 4.25 8.375Z"</span></span>
+<span class="line"><span class="sk-1t8gfj">          fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">path</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">p</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"mb-0 text-xs"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-140thh">>Drop files here&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"mx-1 text-subtle"</span><span class="sk-140thh">>or&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text-primary"</span><span class="sk-140thh">>browse from device&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">p</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">form</span><span class="sk-140thh">></span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-dz-preview</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-thumbnail-preview"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-thumbnail-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-preview-template hidden"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-preview dz-file-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-image"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">img</span><span class="sk-1t8gfj"> src</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/images/file-icon.svg"</span><span class="sk-1t8gfj"> data-dz-thumbnail</span><span class="sk-140thh"> /></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">button</span><span class="sk-1t8gfj"> data-dz-remove</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-file-remove"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">svg</span><span class="sk-1t8gfj"> width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"9"</span><span class="sk-1t8gfj"> height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"8"</span><span class="sk-1t8gfj"> viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 9 8"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span><span class="sk-1t8gfj"> xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">          &#x3C;</span><span class="sk-17hn0y">path</span><span class="sk-1t8gfj"> d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M4.39766 4.34995L2.64766 6.09995C2.59766 6.14995 2.53932 6.17495 2.47266 6.17495C2.40599 6.17495 2.34766 6.14995 2.29766 6.09995C2.24766 6.04995 2.22266 5.99162 2.22266 5.92495C2.22266 5.85828 2.24766 5.79995 2.29766 5.74995L4.04766 3.99995L2.29766 2.24995C2.24766 2.19995 2.22266 2.14162 2.22266 2.07495C2.22266 2.00828 2.24766 1.94995 2.29766 1.89995C2.34766 1.84995 2.40599 1.82495 2.47266 1.82495C2.53932 1.82495 2.59766 1.84995 2.64766 1.89995L4.39766 3.64995L6.14766 1.89995C6.19766 1.84995 6.25599 1.82495 6.32266 1.82495C6.38932 1.82495 6.44766 1.84995 6.49766 1.89995C6.54766 1.94995 6.57266 2.00828 6.57266 2.07495C6.57266 2.14162 6.54766 2.19995 6.49766 2.24995L4.74766 3.99995L6.49766 5.74995C6.54766 5.79995 6.57266 5.85828 6.57266 5.92495C6.57266 5.99162 6.54766 6.04995 6.49766 6.09995C6.44766 6.14995 6.38932 6.17495 6.32266 6.17495C6.25599 6.17495 6.19766 6.14995 6.14766 6.09995L4.39766 4.34995Z"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">/></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">button</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Avatar dropzone</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<form action="/api/upload" class="dropzone dropzone-avatar" data-dropzone="dropzone-avatar">
+  <div class="dz-message">
+    <div class="flex flex-col items-center justify-center gap-2">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9.04165 15.4166C10.0416 15.4166 10.8819 15.0764 11.5625 14.3958C12.243 13.7153 12.5833 12.868 12.5833 11.8541C12.5833 10.8541 12.243 10.0173 11.5625 9.34373C10.8819 8.67012 10.0416 8.33331 9.04165 8.33331C8.02776 8.33331 7.18401 8.67012 6.5104 9.34373C5.83679 10.0173 5.49998 10.8541 5.49998 11.8541C5.49998 12.868 5.83679 13.7153 6.5104 14.3958C7.18401 15.0764 8.02776 15.4166 9.04165 15.4166ZM1.95831 18.4583C1.62498 18.4583 1.33331 18.3333 1.08331 18.0833C0.833313 17.8333 0.708313 17.5416 0.708313 17.2083V6.52081C0.708313 6.20137 0.833313 5.91317 1.08331 5.65623C1.33331 5.39929 1.62498 5.27081 1.95831 5.27081H5.02081L6.16665 3.89581C6.27776 3.74304 6.41665 3.63192 6.58331 3.56248C6.74998 3.49304 6.93054 3.45831 7.12498 3.45831H11.75C11.9305 3.45831 12.0798 3.51734 12.1979 3.6354C12.316 3.75345 12.375 3.90276 12.375 4.08331V6.52081H1.95831V17.2083H16.125V9.02081H16.75C16.8333 9.02081 16.9132 9.03817 16.9896 9.0729C17.066 9.10762 17.1319 9.15276 17.1875 9.20831C17.243 9.26387 17.2882 9.32984 17.3229 9.40623C17.3576 9.48262 17.375 9.56248 17.375 9.64581V17.2083C17.375 17.5416 17.2465 17.8333 16.9896 18.0833C16.7326 18.3333 16.4444 18.4583 16.125 18.4583H1.95831ZM16.125 5.27081H14.9583C14.7778 5.27081 14.6285 5.21179 14.5104 5.09373C14.3923 4.97567 14.3333 4.82637 14.3333 4.64581C14.3333 4.46526 14.3923 4.31595 14.5104 4.1979C14.6285 4.07984 14.7778 4.02081 14.9583 4.02081H16.125V2.83331C16.125 2.65276 16.184 2.50345 16.3021 2.3854C16.4201 2.26734 16.5694 2.20831 16.75 2.20831C16.9305 2.20831 17.0798 2.26734 17.1979 2.3854C17.316 2.50345 17.375 2.65276 17.375 2.83331V4.02081H18.5625C18.743 4.02081 18.8923 4.07984 19.0104 4.1979C19.1285 4.31595 19.1875 4.46526 19.1875 4.64581C19.1875 4.82637 19.1285 4.97567 19.0104 5.09373C18.8923 5.21179 18.743 5.27081 18.5625 5.27081H17.375V6.43748C17.375 6.61803 17.316 6.76734 17.1979 6.8854C17.0798 7.00345 16.9305 7.06248 16.75 7.06248C16.5694 7.06248 16.4201 7.00345 16.3021 6.8854C16.184 6.76734 16.125 6.61803 16.125 6.43748V5.27081ZM1.95831 6.52081V8.39581C1.95831 8.57637 1.95831 8.72567 1.95831 8.84373C1.95831 8.96179 1.95831 9.02081 1.95831 9.02081V17.2083V6.52081Z" fill="currentColor"/>
+      </svg>
+      <p class="mb-0 text-xs">Upload Avatar</p>
+    </div>
+  </div>
+</form>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-29" aria-expanded="false" aria-controls="example-code-29" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-29">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-29"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">form</span><span class="sk-1t8gfj"> action</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/api/upload"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone dropzone-avatar"</span><span class="sk-1t8gfj"> data-dropzone</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone-avatar"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-message"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"flex flex-col items-center justify-center gap-2"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">svg</span><span class="sk-1t8gfj"> width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span><span class="sk-1t8gfj"> height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span><span class="sk-1t8gfj"> viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 20 20"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span><span class="sk-1t8gfj"> xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">path</span><span class="sk-1t8gfj"> d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M9.04165 15.4166C10.0416 15.4166 10.8819 15.0764 11.5625 14.3958C12.243 13.7153 12.5833 12.868 12.5833 11.8541C12.5833 10.8541 12.243 10.0173 11.5625 9.34373C10.8819 8.67012 10.0416 8.33331 9.04165 8.33331C8.02776 8.33331 7.18401 8.67012 6.5104 9.34373C5.83679 10.0173 5.49998 10.8541 5.49998 11.8541C5.49998 12.868 5.83679 13.7153 6.5104 14.3958C7.18401 15.0764 8.02776 15.4166 9.04165 15.4166ZM1.95831 18.4583C1.62498 18.4583 1.33331 18.3333 1.08331 18.0833C0.833313 17.8333 0.708313 17.5416 0.708313 17.2083V6.52081C0.708313 6.20137 0.833313 5.91317 1.08331 5.65623C1.33331 5.39929 1.62498 5.27081 1.95831 5.27081H5.02081L6.16665 3.89581C6.27776 3.74304 6.41665 3.63192 6.58331 3.56248C6.74998 3.49304 6.93054 3.45831 7.12498 3.45831H11.75C11.9305 3.45831 12.0798 3.51734 12.1979 3.6354C12.316 3.75345 12.375 3.90276 12.375 4.08331V6.52081H1.95831V17.2083H16.125V9.02081H16.75C16.8333 9.02081 16.9132 9.03817 16.9896 9.0729C17.066 9.10762 17.1319 9.15276 17.1875 9.20831C17.243 9.26387 17.2882 9.32984 17.3229 9.40623C17.3576 9.48262 17.375 9.56248 17.375 9.64581V17.2083C17.375 17.5416 17.2465 17.8333 16.9896 18.0833C16.7326 18.3333 16.4444 18.4583 16.125 18.4583H1.95831ZM16.125 5.27081H14.9583C14.7778 5.27081 14.6285 5.21179 14.5104 5.09373C14.3923 4.97567 14.3333 4.82637 14.3333 4.64581C14.3333 4.46526 14.3923 4.31595 14.5104 4.1979C14.6285 4.07984 14.7778 4.02081 14.9583 4.02081H16.125V2.83331C16.125 2.65276 16.184 2.50345 16.3021 2.3854C16.4201 2.26734 16.5694 2.20831 16.75 2.20831C16.9305 2.20831 17.0798 2.26734 17.1979 2.3854C17.316 2.50345 17.375 2.65276 17.375 2.83331V4.02081H18.5625C18.743 4.02081 18.8923 4.07984 19.0104 4.1979C19.1285 4.31595 19.1875 4.46526 19.1875 4.64581C19.1875 4.82637 19.1285 4.97567 19.0104 5.09373C18.8923 5.21179 18.743 5.27081 18.5625 5.27081H17.375V6.43748C17.375 6.61803 17.316 6.76734 17.1979 6.8854C17.0798 7.00345 16.9305 7.06248 16.75 7.06248C16.5694 7.06248 16.4201 7.00345 16.3021 6.8854C16.184 6.76734 16.125 6.61803 16.125 6.43748V5.27081ZM1.95831 6.52081V8.39581C1.95831 8.57637 1.95831 8.72567 1.95831 8.84373C1.95831 8.96179 1.95831 9.02081 1.95831 9.02081V17.2083V6.52081Z"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">/></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">p</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"mb-0 text-xs"</span><span class="sk-140thh">>Upload Avatar&#x3C;/</span><span class="sk-17hn0y">p</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">form</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>FileDropBox</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<div data-dz-preview="dz-dropbox-preview" class="dz-thumbnail-preview dz-dropbox-preview">
+  <div class="dz-preview-template hidden">
+    <div class="dz-preview dz-file-preview">
+      <div class="dz-image">
+        <img src="../../images/file-icon.svg" data-dz-thumbnail />
+      </div>
+      <button data-dz-remove class="dz-file-remove">
+        <svg width="9" height="8" viewBox="0 0 9 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.39766 4.34995L2.64766 6.09995C2.59766 6.14995 2.53932 6.17495 2.47266 6.17495C2.40599 6.17495 2.34766 6.14995 2.29766 6.09995C2.24766 6.04995 2.22266 5.99162 2.22266 5.92495C2.22266 5.85828 2.24766 5.79995 2.29766 5.74995L4.04766 3.99995L2.29766 2.24995C2.24766 2.19995 2.22266 2.14162 2.22266 2.07495C2.22266 2.00828 2.24766 1.94995 2.29766 1.89995C2.34766 1.84995 2.40599 1.82495 2.47266 1.82495C2.53932 1.82495 2.59766 1.84995 2.64766 1.89995L4.39766 3.64995L6.14766 1.89995C6.19766 1.84995 6.25599 1.82495 6.32266 1.82495C6.38932 1.82495 6.44766 1.84995 6.49766 1.89995C6.54766 1.94995 6.57266 2.00828 6.57266 2.07495C6.57266 2.14162 6.54766 2.19995 6.49766 2.24995L4.74766 3.99995L6.49766 5.74995C6.54766 5.79995 6.57266 5.85828 6.57266 5.92495C6.57266 5.99162 6.54766 6.04995 6.49766 6.09995C6.44766 6.14995 6.38932 6.17495 6.32266 6.17495C6.25599 6.17495 6.19766 6.14995 6.14766 6.09995L4.39766 4.34995Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <form action="/api/upload" class="dropzone" data-dropzone="file-dropbox">
+    <div class="dz-message">
+      <div class="flex items-center justify-center gap-2">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M4.25 17.5C3.91667 17.5 3.625 17.375 3.375 17.125C3.125 16.875 3 16.5833 3 16.25V3.75C3 3.41667 3.125 3.125 3.375 2.875C3.625 2.625 3.91667 2.5 4.25 2.5H12.1458C12.3264 2.5 12.4757 2.55903 12.5937 2.67708C12.7118 2.79514 12.7708 2.94444 12.7708 3.125C12.7708 3.30556 12.7118 3.45486 12.5937 3.57292C12.4757 3.69097 12.3264 3.75 12.1458 3.75H4.25V16.25H16.75V8.375C16.75 8.19444 16.809 8.04514 16.9271 7.92708C17.0451 7.80903 17.1944 7.75 17.375 7.75C17.5556 7.75 17.7049 7.80903 17.8229 7.92708C17.941 8.04514 18 8.19444 18 8.375V16.25C18 16.5833 17.875 16.875 17.625 17.125C17.375 17.375 17.0833 17.5 16.75 17.5H4.25ZM15.7083 7.125C15.5278 7.125 15.3785 7.06597 15.2604 6.94792C15.1424 6.82986 15.0833 6.68056 15.0833 6.5V5.4375H14.0208C13.8403 5.4375 13.691 5.37847 13.5729 5.26042C13.4549 5.14236 13.3958 4.99306 13.3958 4.8125C13.3958 4.63194 13.4549 4.48264 13.5729 4.36458C13.691 4.24653 13.8403 4.1875 14.0208 4.1875H15.0833V3.125C15.0833 2.94444 15.1424 2.79514 15.2604 2.67708C15.3785 2.55903 15.5278 2.5 15.7083 2.5C15.8889 2.5 16.0382 2.55903 16.1562 2.67708C16.2743 2.79514 16.3333 2.94444 16.3333 3.125V4.1875H17.3958C17.5764 4.1875 17.7257 4.24653 17.8437 4.36458C17.9618 4.48264 18.0208 4.63194 18.0208 4.8125C18.0208 4.99306 17.9618 5.14236 17.8437 5.26042C17.7257 5.37847 17.5764 5.4375 17.3958 5.4375H16.3333V6.5C16.3333 6.68056 16.2743 6.82986 16.1562 6.94792C16.0382 7.06597 15.8889 7.125 15.7083 7.125ZM6.14583 14.125H14.875C15.0139 14.125 15.1111 14.0694 15.1667 13.9583C15.2222 13.8472 15.2083 13.7361 15.125 13.625L12.75 10.4583C12.6806 10.375 12.5972 10.3333 12.5 10.3333C12.4028 10.3333 12.3194 10.375 12.25 10.4583L9.85417 13.6042L8.14583 11.3542C8.07639 11.2708 7.99305 11.2292 7.89583 11.2292C7.79861 11.2292 7.71528 11.2708 7.64583 11.3542L5.89583 13.625C5.82639 13.7361 5.82292 13.8472 5.88542 13.9583C5.94792 14.0694 6.03472 14.125 6.14583 14.125ZM4.25 8.375V16.25V3.75V6.60417C4.25 6.78472 4.25 6.93403 4.25 7.05208C4.25 7.17014 4.25 7.22917 4.25 7.22917V7.75C4.25 7.93056 4.25 8.07986 4.25 8.19792C4.25 8.31597 4.25 8.375 4.25 8.375Z"
+            fill="currentColor"></path>
+        </svg>
+      </div>
+    </div>
+  </form>
+</div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-30" aria-expanded="false" aria-controls="example-code-30" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-30">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-30"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-dz-preview</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-dropbox-preview"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-thumbnail-preview dz-dropbox-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-preview-template hidden"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-preview dz-file-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-image"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">img</span><span class="sk-1t8gfj"> src</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/images/file-icon.svg"</span><span class="sk-1t8gfj"> data-dz-thumbnail</span><span class="sk-140thh"> /></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">button</span><span class="sk-1t8gfj"> data-dz-remove</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-file-remove"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">svg</span><span class="sk-1t8gfj"> width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"9"</span><span class="sk-1t8gfj"> height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"8"</span><span class="sk-1t8gfj"> viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 9 8"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span><span class="sk-1t8gfj"> xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">          &#x3C;</span><span class="sk-17hn0y">path</span><span class="sk-1t8gfj"> d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M4.39766 4.34995L2.64766 6.09995C2.59766 6.14995 2.53932 6.17495 2.47266 6.17495C2.40599 6.17495 2.34766 6.14995 2.29766 6.09995C2.24766 6.04995 2.22266 5.99162 2.22266 5.92495C2.22266 5.85828 2.24766 5.79995 2.29766 5.74995L4.04766 3.99995L2.29766 2.24995C2.24766 2.19995 2.22266 2.14162 2.22266 2.07495C2.22266 2.00828 2.24766 1.94995 2.29766 1.89995C2.34766 1.84995 2.40599 1.82495 2.47266 1.82495C2.53932 1.82495 2.59766 1.84995 2.64766 1.89995L4.39766 3.64995L6.14766 1.89995C6.19766 1.84995 6.25599 1.82495 6.32266 1.82495C6.38932 1.82495 6.44766 1.84995 6.49766 1.89995C6.54766 1.94995 6.57266 2.00828 6.57266 2.07495C6.57266 2.14162 6.54766 2.19995 6.49766 2.24995L4.74766 3.99995L6.49766 5.74995C6.54766 5.79995 6.57266 5.85828 6.57266 5.92495C6.57266 5.99162 6.54766 6.04995 6.49766 6.09995C6.44766 6.14995 6.38932 6.17495 6.32266 6.17495C6.25599 6.17495 6.19766 6.14995 6.14766 6.09995L4.39766 4.34995Z"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">/></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">button</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">form</span><span class="sk-1t8gfj"> action</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/api/upload"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone"</span><span class="sk-1t8gfj"> data-dropzone</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"file-dropbox"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-message"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"flex items-center justify-center gap-2"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">svg</span></span>
+<span class="line"><span class="sk-1t8gfj">          width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span></span>
+<span class="line"><span class="sk-1t8gfj">          height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span></span>
+<span class="line"><span class="sk-1t8gfj">          viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 20 20"</span></span>
+<span class="line"><span class="sk-1t8gfj">          fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span></span>
+<span class="line"><span class="sk-1t8gfj">          xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span></span>
+<span class="line"><span class="sk-140thh">        ></span></span>
+<span class="line"><span class="sk-140thh">          &#x3C;</span><span class="sk-17hn0y">path</span></span>
+<span class="line"><span class="sk-1t8gfj">            d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M4.25 17.5C3.91667 17.5 3.625 17.375 3.375 17.125C3.125 16.875 3 16.5833 3 16.25V3.75C3 3.41667 3.125 3.125 3.375 2.875C3.625 2.625 3.91667 2.5 4.25 2.5H12.1458C12.3264 2.5 12.4757 2.55903 12.5937 2.67708C12.7118 2.79514 12.7708 2.94444 12.7708 3.125C12.7708 3.30556 12.7118 3.45486 12.5937 3.57292C12.4757 3.69097 12.3264 3.75 12.1458 3.75H4.25V16.25H16.75V8.375C16.75 8.19444 16.809 8.04514 16.9271 7.92708C17.0451 7.80903 17.1944 7.75 17.375 7.75C17.5556 7.75 17.7049 7.80903 17.8229 7.92708C17.941 8.04514 18 8.19444 18 8.375V16.25C18 16.5833 17.875 16.875 17.625 17.125C17.375 17.375 17.0833 17.5 16.75 17.5H4.25ZM15.7083 7.125C15.5278 7.125 15.3785 7.06597 15.2604 6.94792C15.1424 6.82986 15.0833 6.68056 15.0833 6.5V5.4375H14.0208C13.8403 5.4375 13.691 5.37847 13.5729 5.26042C13.4549 5.14236 13.3958 4.99306 13.3958 4.8125C13.3958 4.63194 13.4549 4.48264 13.5729 4.36458C13.691 4.24653 13.8403 4.1875 14.0208 4.1875H15.0833V3.125C15.0833 2.94444 15.1424 2.79514 15.2604 2.67708C15.3785 2.55903 15.5278 2.5 15.7083 2.5C15.8889 2.5 16.0382 2.55903 16.1562 2.67708C16.2743 2.79514 16.3333 2.94444 16.3333 3.125V4.1875H17.3958C17.5764 4.1875 17.7257 4.24653 17.8437 4.36458C17.9618 4.48264 18.0208 4.63194 18.0208 4.8125C18.0208 4.99306 17.9618 5.14236 17.8437 5.26042C17.7257 5.37847 17.5764 5.4375 17.3958 5.4375H16.3333V6.5C16.3333 6.68056 16.2743 6.82986 16.1562 6.94792C16.0382 7.06597 15.8889 7.125 15.7083 7.125ZM6.14583 14.125H14.875C15.0139 14.125 15.1111 14.0694 15.1667 13.9583C15.2222 13.8472 15.2083 13.7361 15.125 13.625L12.75 10.4583C12.6806 10.375 12.5972 10.3333 12.5 10.3333C12.4028 10.3333 12.3194 10.375 12.25 10.4583L9.85417 13.6042L8.14583 11.3542C8.07639 11.2708 7.99305 11.2292 7.89583 11.2292C7.79861 11.2292 7.71528 11.2708 7.64583 11.3542L5.89583 13.625C5.82639 13.7361 5.82292 13.8472 5.88542 13.9583C5.94792 14.0694 6.03472 14.125 6.14583 14.125ZM4.25 8.375V16.25V3.75V6.60417C4.25 6.78472 4.25 6.93403 4.25 7.05208C4.25 7.17014 4.25 7.22917 4.25 7.22917V7.75C4.25 7.93056 4.25 8.07986 4.25 8.19792C4.25 8.31597 4.25 8.375 4.25 8.375Z"</span></span>
+<span class="line"><span class="sk-1t8gfj">            fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">path</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">form</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>
+    <h3>Single file</h3>
+<div class="kit-example">
+  <div class="kit-example-preview ">
+<form action="/api/upload" class="dropzone" data-dropzone="dropzone-single">
+  <div class="dz-message">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M4.25 17.5C3.91667 17.5 3.625 17.375 3.375 17.125C3.125 16.875 3 16.5833 3 16.25V3.75C3 3.41667 3.125 3.125 3.375 2.875C3.625 2.625 3.91667 2.5 4.25 2.5H12.1458C12.3264 2.5 12.4757 2.55903 12.5937 2.67708C12.7118 2.79514 12.7708 2.94444 12.7708 3.125C12.7708 3.30556 12.7118 3.45486 12.5937 3.57292C12.4757 3.69097 12.3264 3.75 12.1458 3.75H4.25V16.25H16.75V8.375C16.75 8.19444 16.809 8.04514 16.9271 7.92708C17.0451 7.80903 17.1944 7.75 17.375 7.75C17.5556 7.75 17.7049 7.80903 17.8229 7.92708C17.941 8.04514 18 8.19444 18 8.375V16.25C18 16.5833 17.875 16.875 17.625 17.125C17.375 17.375 17.0833 17.5 16.75 17.5H4.25ZM15.7083 7.125C15.5278 7.125 15.3785 7.06597 15.2604 6.94792C15.1424 6.82986 15.0833 6.68056 15.0833 6.5V5.4375H14.0208C13.8403 5.4375 13.691 5.37847 13.5729 5.26042C13.4549 5.14236 13.3958 4.99306 13.3958 4.8125C13.3958 4.63194 13.4549 4.48264 13.5729 4.36458C13.691 4.24653 13.8403 4.1875 14.0208 4.1875H15.0833V3.125C15.0833 2.94444 15.1424 2.79514 15.2604 2.67708C15.3785 2.55903 15.5278 2.5 15.7083 2.5C15.8889 2.5 16.0382 2.55903 16.1562 2.67708C16.2743 2.79514 16.3333 2.94444 16.3333 3.125V4.1875H17.3958C17.5764 4.1875 17.7257 4.24653 17.8437 4.36458C17.9618 4.48264 18.0208 4.63194 18.0208 4.8125C18.0208 4.99306 17.9618 5.14236 17.8437 5.26042C17.7257 5.37847 17.5764 5.4375 17.3958 5.4375H16.3333V6.5C16.3333 6.68056 16.2743 6.82986 16.1562 6.94792C16.0382 7.06597 15.8889 7.125 15.7083 7.125ZM6.14583 14.125H14.875C15.0139 14.125 15.1111 14.0694 15.1667 13.9583C15.2222 13.8472 15.2083 13.7361 15.125 13.625L12.75 10.4583C12.6806 10.375 12.5972 10.3333 12.5 10.3333C12.4028 10.3333 12.3194 10.375 12.25 10.4583L9.85417 13.6042L8.14583 11.3542C8.07639 11.2708 7.99305 11.2292 7.89583 11.2292C7.79861 11.2292 7.71528 11.2708 7.64583 11.3542L5.89583 13.625C5.82639 13.7361 5.82292 13.8472 5.88542 13.9583C5.94792 14.0694 6.03472 14.125 6.14583 14.125ZM4.25 8.375V16.25V3.75V6.60417C4.25 6.78472 4.25 6.93403 4.25 7.05208C4.25 7.17014 4.25 7.22917 4.25 7.22917V7.75C4.25 7.93056 4.25 8.07986 4.25 8.19792C4.25 8.31597 4.25 8.375 4.25 8.375Z"
+          fill="currentColor"></path>
+      </svg>
+      <p class="mb-0 text-xs">
+        <span>Drop files here</span>
+        <span class="mx-1 text-subtle">or</span>
+        <span class="text-primary">browse from device</span>
+      </p>
+    </div>
+  </div>
+</form>
+
+<div data-dz-preview="dz-single-preview" class="dz-list-preview">
+  <div class="dz-preview-template hidden">
+    <div  class="dz-preview dz-file-preview">
+      <div class="dz-image">
+        <img src="../../images/file-icon.svg" data-dz-thumbnail />
+      </div>
+      <div class="dz-file-info">
+        <span class="dz-filename" data-dz-name></span>
+        <span class="dz-size text-xs" data-dz-size></span>
+      </div>
+      <button data-dz-remove type="button" class='btn btn-icon btn-sm'>
+        <svg width="10" height="10" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.04423 11.131L2.55172 17.623C2.26206 17.913 1.91089 18.0547 1.49822 18.048C1.08522 18.0417 0.733892 17.8937 0.444225 17.604C0.154558 17.3143 0.00972484 16.9598 0.00972484 16.5405C0.00972484 16.1212 0.154558 15.7667 0.444225 15.477L6.91722 9.004L0.425225 2.5615C0.135225 2.27184 -0.00644195 1.91733 0.000224719 1.498C0.00655805 1.079 0.154558 0.724667 0.444225 0.435001C0.733892 0.145001 1.08839 0 1.50772 0C1.92706 0 2.28156 0.145001 2.57123 0.435001L9.04423 6.927L15.4867 0.435001C15.7764 0.145001 16.1276 0 16.5402 0C16.9532 0 17.3046 0.145001 17.5942 0.435001C17.9046 0.745001 18.0597 1.1045 18.0597 1.5135C18.0597 1.9225 17.9046 2.27184 17.5942 2.5615L11.1212 9.004L17.6132 15.4965C17.9032 15.7862 18.0482 16.1373 18.0482 16.55C18.0482 16.963 17.9032 17.3143 17.6132 17.604C17.3032 17.9143 16.9437 18.0695 16.5347 18.0695C16.1257 18.0695 15.7764 17.9143 15.4867 17.604L9.04423 11.131Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="kit-example-actions">
+    <button type="button" class="btn btn-text-neutral btn-sm" data-bs-toggle="collapse" data-bs-target="#example-code-31" aria-expanded="false" aria-controls="example-code-31" data-code-toggle>Show code</button>
+    <button type="button" class="btn btn-text-neutral btn-sm" data-copy-code="example-code-31">Copy</button>
+  </div>
+  <div class="collapse" id="example-code-31"><div class="kit-code"><pre class="shiki shiki-themes github-light github-dark sk-25qmca" tabindex="0"><code><span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">form</span><span class="sk-1t8gfj"> action</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/api/upload"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone"</span><span class="sk-1t8gfj"> data-dropzone</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dropzone-single"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-message"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"flex flex-col sm:flex-row items-center justify-center gap-2"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">svg</span></span>
+<span class="line"><span class="sk-1t8gfj">        width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 20 20"</span></span>
+<span class="line"><span class="sk-1t8gfj">        fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span></span>
+<span class="line"><span class="sk-1t8gfj">        xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span></span>
+<span class="line"><span class="sk-140thh">      ></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">path</span></span>
+<span class="line"><span class="sk-1t8gfj">          d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M4.25 17.5C3.91667 17.5 3.625 17.375 3.375 17.125C3.125 16.875 3 16.5833 3 16.25V3.75C3 3.41667 3.125 3.125 3.375 2.875C3.625 2.625 3.91667 2.5 4.25 2.5H12.1458C12.3264 2.5 12.4757 2.55903 12.5937 2.67708C12.7118 2.79514 12.7708 2.94444 12.7708 3.125C12.7708 3.30556 12.7118 3.45486 12.5937 3.57292C12.4757 3.69097 12.3264 3.75 12.1458 3.75H4.25V16.25H16.75V8.375C16.75 8.19444 16.809 8.04514 16.9271 7.92708C17.0451 7.80903 17.1944 7.75 17.375 7.75C17.5556 7.75 17.7049 7.80903 17.8229 7.92708C17.941 8.04514 18 8.19444 18 8.375V16.25C18 16.5833 17.875 16.875 17.625 17.125C17.375 17.375 17.0833 17.5 16.75 17.5H4.25ZM15.7083 7.125C15.5278 7.125 15.3785 7.06597 15.2604 6.94792C15.1424 6.82986 15.0833 6.68056 15.0833 6.5V5.4375H14.0208C13.8403 5.4375 13.691 5.37847 13.5729 5.26042C13.4549 5.14236 13.3958 4.99306 13.3958 4.8125C13.3958 4.63194 13.4549 4.48264 13.5729 4.36458C13.691 4.24653 13.8403 4.1875 14.0208 4.1875H15.0833V3.125C15.0833 2.94444 15.1424 2.79514 15.2604 2.67708C15.3785 2.55903 15.5278 2.5 15.7083 2.5C15.8889 2.5 16.0382 2.55903 16.1562 2.67708C16.2743 2.79514 16.3333 2.94444 16.3333 3.125V4.1875H17.3958C17.5764 4.1875 17.7257 4.24653 17.8437 4.36458C17.9618 4.48264 18.0208 4.63194 18.0208 4.8125C18.0208 4.99306 17.9618 5.14236 17.8437 5.26042C17.7257 5.37847 17.5764 5.4375 17.3958 5.4375H16.3333V6.5C16.3333 6.68056 16.2743 6.82986 16.1562 6.94792C16.0382 7.06597 15.8889 7.125 15.7083 7.125ZM6.14583 14.125H14.875C15.0139 14.125 15.1111 14.0694 15.1667 13.9583C15.2222 13.8472 15.2083 13.7361 15.125 13.625L12.75 10.4583C12.6806 10.375 12.5972 10.3333 12.5 10.3333C12.4028 10.3333 12.3194 10.375 12.25 10.4583L9.85417 13.6042L8.14583 11.3542C8.07639 11.2708 7.99305 11.2292 7.89583 11.2292C7.79861 11.2292 7.71528 11.2708 7.64583 11.3542L5.89583 13.625C5.82639 13.7361 5.82292 13.8472 5.88542 13.9583C5.94792 14.0694 6.03472 14.125 6.14583 14.125ZM4.25 8.375V16.25V3.75V6.60417C4.25 6.78472 4.25 6.93403 4.25 7.05208C4.25 7.17014 4.25 7.22917 4.25 7.22917V7.75C4.25 7.93056 4.25 8.07986 4.25 8.19792C4.25 8.31597 4.25 8.375 4.25 8.375Z"</span></span>
+<span class="line"><span class="sk-1t8gfj">          fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">path</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">p</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"mb-0 text-xs"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-140thh">>Drop files here&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"mx-1 text-subtle"</span><span class="sk-140thh">>or&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"text-primary"</span><span class="sk-140thh">>browse from device&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">p</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">form</span><span class="sk-140thh">></span></span>
+<span class="line"></span>
+<span class="line"><span class="sk-140thh">&#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> data-dz-preview</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-single-preview"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-list-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-preview-template hidden"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj">  class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-preview dz-file-preview"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-image"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">img</span><span class="sk-1t8gfj"> src</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"/images/file-icon.svg"</span><span class="sk-1t8gfj"> data-dz-thumbnail</span><span class="sk-140thh"> /></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">div</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-file-info"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-filename"</span><span class="sk-1t8gfj"> data-dz-name</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">span</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"dz-size text-xs"</span><span class="sk-1t8gfj"> data-dz-size</span><span class="sk-140thh">>&#x3C;/</span><span class="sk-17hn0y">span</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;</span><span class="sk-17hn0y">button</span><span class="sk-1t8gfj"> data-dz-remove</span><span class="sk-1t8gfj"> type</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"button"</span><span class="sk-1t8gfj"> class</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">'btn btn-icon btn-sm'</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;</span><span class="sk-17hn0y">svg</span><span class="sk-1t8gfj"> width</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"10"</span><span class="sk-1t8gfj"> height</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"10"</span><span class="sk-1t8gfj"> viewBox</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"0 0 19 19"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"none"</span><span class="sk-1t8gfj"> xmlns</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"http://www.w3.org/2000/svg"</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">          &#x3C;</span><span class="sk-17hn0y">path</span><span class="sk-1t8gfj"> d</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"M9.04423 11.131L2.55172 17.623C2.26206 17.913 1.91089 18.0547 1.49822 18.048C1.08522 18.0417 0.733892 17.8937 0.444225 17.604C0.154558 17.3143 0.00972484 16.9598 0.00972484 16.5405C0.00972484 16.1212 0.154558 15.7667 0.444225 15.477L6.91722 9.004L0.425225 2.5615C0.135225 2.27184 -0.00644195 1.91733 0.000224719 1.498C0.00655805 1.079 0.154558 0.724667 0.444225 0.435001C0.733892 0.145001 1.08839 0 1.50772 0C1.92706 0 2.28156 0.145001 2.57123 0.435001L9.04423 6.927L15.4867 0.435001C15.7764 0.145001 16.1276 0 16.5402 0C16.9532 0 17.3046 0.145001 17.5942 0.435001C17.9046 0.745001 18.0597 1.1045 18.0597 1.5135C18.0597 1.9225 17.9046 2.27184 17.5942 2.5615L11.1212 9.004L17.6132 15.4965C17.9032 15.7862 18.0482 16.1373 18.0482 16.55C18.0482 16.963 17.9032 17.3143 17.6132 17.604C17.3032 17.9143 16.9437 18.0695 16.5347 18.0695C16.1257 18.0695 15.7764 17.9143 15.4867 17.604L9.04423 11.131Z"</span><span class="sk-1t8gfj"> fill</span><span class="sk-140thh">=</span><span class="sk-mdbnqw">"currentColor"</span><span class="sk-140thh">/></span></span>
+<span class="line"><span class="sk-140thh">        &#x3C;/</span><span class="sk-17hn0y">svg</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">      &#x3C;/</span><span class="sk-17hn0y">button</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">    &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">  &#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span>
+<span class="line"><span class="sk-140thh">&#x3C;/</span><span class="sk-17hn0y">div</span><span class="sk-140thh">></span></span></code></pre></div></div>
+</div>  </section>
+            </div>
+            <div class="mt-16 flex items-center justify-between gap-4">
+    <a href="forms.html" class="btn btn-subtle-neutral flex-col items-start px-5 py-3">
+      <span class="text-xs text-muted">Previous</span>
+      <span class="text-base font-semibold">Forms</span>
+    </a>
+</div>
+          </div>
+            <aside class="sticky top-(--navbar-height) hidden h-max py-10 ps-6 xl:block">
+              <p class="ps-4 font-bold">On this page</p>
+              <ul class="kit-toc"><li><a class="kit-toc-link" href="#advanced-select">Advanced Select</a></li>
+<li><a class="kit-toc-link" href="#date-time-picker">Date & Time picker</a></li>
+<li><a class="kit-toc-link" href="#advanced-range">Advanced Range Slider</a></li>
+<li><a class="kit-toc-link" href="#file-uploader">File Uploader</a></li></ul>
+            </aside>
+        </main>
+      </div>
+    </div>
+    <footer class="border-t border-subtle px-6 sm:px-10">
+  <div class="mx-auto flex max-w-8xl flex-col gap-4 py-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <p class="mb-0">
+      Hummingbird UI Kit is built with
+      <a href="https://hbui.dev" target="_blank" rel="noopener" class="font-semibold text-default no-underline">Hummingbird</a>
+      and crafted by
+      <a href="https://themewagon.com/" target="_blank" rel="noopener" class="font-semibold text-default no-underline">ThemeWagon</a>.
+    </p>
+    <p class="mb-0">Released under the <a href="https://github.com/hummingbirdui/hummingbird/blob/main/LICENSE" target="_blank" rel="noopener" class="text-muted">MIT License</a>.</p>
+  </div>
+</footer>
+  </body>
+</html>

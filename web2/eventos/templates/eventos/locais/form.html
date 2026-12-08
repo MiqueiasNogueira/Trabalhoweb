@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titulo_pagina }} | Gestão de Eventos{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'eventos/css/eventos.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="ev-form-wrapper">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 class="mb-1 text-2xl font-semibold">{{ titulo_pagina }}</h1>
+        <p class="mb-0 text-sm text-muted">
+          Informe o endereço e a capacidade máxima do local. Campos marcados com <span class="ev-required-mark">*</span> são obrigatórios.
+        </p>
+      </div>
+      <a href="{% url 'eventos:lista_locais' %}" class="btn btn-outline-neutral btn-sm">Voltar à lista</a>
+    </div>
+
+    <div class="card ev-card">
+      <div class="ev-card-header">
+        <h2 class="mb-0 text-base font-semibold">
+          {% if local %}Atualizar local "{{ local.nome }}"{% else %}Dados do Local{% endif %}
+        </h2>
+      </div>
+
+      <div class="card-body p-6">
+        <form
+          method="post"
+          action="{% if local %}{% url 'eventos:editar_local' local.pk %}{% else %}{% url 'eventos:criar_local' %}{% endif %}"
+          novalidate
+        >
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-subtle-danger mb-5" role="alert">
+              <ul class="mb-0 ps-4">
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <div class="grid gap-5">
+            <div class="grid gap-5 md:grid-cols-3">
+              <div class="form-field md:col-span-2">
+                <label for="{{ form.nome.id_for_label }}" class="form-label">
+                  {{ form.nome.label }}<span class="ev-required-mark">*</span>
+                </label>
+                {{ form.nome }}
+                {% for error in form.nome.errors %}
+                  <div class="ev-field-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="form-field">
+                <label for="{{ form.capacidade_maxima.id_for_label }}" class="form-label">
+                  {{ form.capacidade_maxima.label }}<span class="ev-required-mark">*</span>
+                </label>
+                {{ form.capacidade_maxima }}
+                <small class="text-xs text-muted">Mínimo: 1 pessoa.</small>
+                {% for error in form.capacidade_maxima.errors %}
+                  <div class="ev-field-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="{{ form.endereco.id_for_label }}" class="form-label">
+                {{ form.endereco.label }}<span class="ev-required-mark">*</span>
+              </label>
+              {{ form.endereco }}
+              {% for error in form.endereco.errors %}
+                <div class="ev-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="form-field">
+              <label for="{{ form.descricao.id_for_label }}" class="form-label">
+                {{ form.descricao.label }}
+              </label>
+              {{ form.descricao }}
+              {% for error in form.descricao.errors %}
+                <div class="ev-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="form-check flex items-center gap-2">
+              <label for="{{ form.ativo.id_for_label }}" class="form-check-input-wrapper">
+                {{ form.ativo }}
+              </label>
+              <label for="{{ form.ativo.id_for_label }}" class="form-check-label">
+                {{ form.ativo.label }} (local disponível para agendamento)
+              </label>
+              {% for error in form.ativo.errors %}
+                <div class="ev-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-subtle pt-4">
+            <a href="{% url 'eventos:lista_locais' %}" class="btn btn-outline-neutral">Cancelar</a>
+            <button type="submit" class="btn btn-primary">
+              {% if local %}Salvar Alterações{% else %}Cadastrar Local{% endif %}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
