@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Palestrantes - Programação{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'programacao/css/programacao.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="programacao-scope">
+  {% include "programacao/_subnav.html" with active_tab="palestrantes" %}
+
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div class="programacao-header-bar">
+      <h1 class="programacao-title text-2xl font-bold mb-1">Palestrantes</h1>
+      <p class="text-sm text-muted mb-0">
+        Gerencie os especialistas e convidados vinculados às atividades da programação.
+      </p>
+    </div>
+
+    {% if perms.palestrante.add_palestrante %}
+      <a href="{% url 'programacao:criar_palestrante' %}" class="btn btn-primary">
+        + Novo Palestrante
+      </a>
+    {% endif %}
+  </div>
+
+  {% if palestrantes %}
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {% for item in palestrantes %}
+        <div class="card border border-subtle programacao-card-accent">
+          <div class="card-body flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start gap-3 mb-3">
+                <div class="programacao-avatar" aria-hidden="true">{{ item.iniciais }}</div>
+                <div class="min-w-0 flex-1">
+                  <h2 class="card-title text-lg font-semibold mb-1 truncate">
+                    <a
+                      href="{% url 'programacao:detalhe_palestrante' item.id %}"
+                      class="text-default no-underline hover:underline"
+                    >
+                      {{ item.nome }}
+                    </a>
+                  </h2>
+                  <span class="badge programacao-badge-teal text-xs px-2 py-0.5">
+                    {{ item.especialidade }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5 text-sm text-muted">
+                <div>
+                  <strong class="text-default">E-mail:</strong> {{ item.email }}
+                </div>
+                {% if item.instituicao %}
+                  <div>
+                    <strong class="text-default">Instituição:</strong> {{ item.instituicao }}
+                  </div>
+                {% endif %}
+                {% if item.telefone %}
+                  <div>
+                    <strong class="text-default">Telefone:</strong> {{ item.telefone }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-subtle">
+              <a
+                href="{% url 'programacao:detalhe_palestrante' item.id %}"
+                class="btn btn-subtle-primary btn-sm"
+              >
+                Detalhes
+              </a>
+              {% if perms.palestrante.change_palestrante %}
+                <a
+                  href="{% url 'programacao:editar_palestrante' item.id %}"
+                  class="btn btn-subtle-secondary btn-sm"
+                >
+                  Editar
+                </a>
+              {% endif %}
+              {% if perms.palestrante.delete_palestrante %}
+                <form
+                  method="post"
+                  action="{% url 'programacao:excluir_palestrante' item.id %}"
+                  onsubmit="return confirm('Confirma a exclusão deste registro?')"
+                  class="inline m-0 ms-auto"
+                >
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-subtle-danger btn-sm">
+                    Excluir
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="programacao-empty-state">
+      <h2 class="text-lg font-semibold mb-2">Nenhum palestrante cadastrado</h2>
+      <p class="text-sm text-muted mb-4">
+        Cadastre palestrantes para associá-los às palestras, minicursos e workshops.
+      </p>
+      {% if perms.palestrante.add_palestrante %}
+        <a href="{% url 'programacao:criar_palestrante' %}" class="btn btn-primary btn-sm">
+          Cadastrar primeiro palestrante
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

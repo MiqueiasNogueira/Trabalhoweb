@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ patrocinador.nome }} - Patrocinadores{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'programacao/css/programacao.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="programacao-scope">
+  {% include "programacao/_subnav.html" with active_tab="patrocinadores" %}
+
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div class="programacao-header-bar">
+      <h1 class="programacao-title text-2xl font-bold mb-1">{{ patrocinador.nome }}</h1>
+      <p class="text-sm text-muted mb-0">
+        Detalhes do patrocinador e eventos associados.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="{% url 'programacao:lista_patrocinadores' %}" class="btn btn-subtle-neutral btn-sm">
+        Voltar
+      </a>
+      {% if perms.palestrante.change_patrocinador %}
+        <a
+          href="{% url 'programacao:editar_patrocinador' patrocinador.id %}"
+          class="btn btn-primary btn-sm"
+        >
+          Editar
+        </a>
+      {% endif %}
+      {% if perms.palestrante.delete_patrocinador %}
+        <form
+          method="post"
+          action="{% url 'programacao:excluir_patrocinador' patrocinador.id %}"
+          onsubmit="return confirm('Confirma a exclusão deste registro?')"
+          class="inline m-0"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-subtle-danger btn-sm">
+            Excluir
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <div class="lg:col-span-2 flex flex-col gap-6">
+      <div class="card border border-subtle programacao-card-accent">
+        <div class="card-header">
+          <h2 class="text-base font-semibold mb-0">Dados do Patrocinador</h2>
+        </div>
+        <div class="card-body">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="programacao-detail-label">E-mail</div>
+              <div>{{ patrocinador.email|default:"Não informado" }}</div>
+            </div>
+            <div>
+              <div class="programacao-detail-label">Telefone</div>
+              <div>{{ patrocinador.telefone|default:"Não informado" }}</div>
+            </div>
+            <div class="sm:col-span-2">
+              <div class="programacao-detail-label">Site</div>
+              {% if patrocinador.site %}
+                <a
+                  href="{{ patrocinador.site }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link link-hover link-primary"
+                >
+                  {{ patrocinador.site }}
+                </a>
+              {% else %}
+                <span class="text-muted">Não informado</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-subtle">
+            <div class="programacao-detail-label">Descrição</div>
+            {% if patrocinador.descricao %}
+              <p class="mb-0 whitespace-pre-line">{{ patrocinador.descricao }}</p>
+            {% else %}
+              <p class="text-muted mb-0">Nenhuma descrição informada.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <div class="card border border-subtle">
+        <div class="card-header flex items-center justify-between">
+          <h2 class="text-base font-semibold mb-0">Eventos Patrocinados</h2>
+          <span class="badge programacao-badge-teal text-xs px-2 py-0.5">
+            {{ patrocinador.patrocinios.all|length }}
+          </span>
+        </div>
+        <div class="card-body">
+          {% if patrocinador.patrocinios.all %}
+            <div class="flex flex-wrap gap-2">
+              {% for patrocinio in patrocinador.patrocinios.all %}
+                <span class="badge programacao-badge-indigo px-3 py-1.5 text-sm">
+                  {{ patrocinio.evento.titulo }}
+                </span>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-sm text-muted mb-0">
+              Este patrocinador ainda não possui eventos vinculados.
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
