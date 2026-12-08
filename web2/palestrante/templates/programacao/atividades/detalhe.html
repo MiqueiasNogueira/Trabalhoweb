@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ atividade.titulo }} - Atividades{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'programacao/css/programacao.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="programacao-scope">
+  {% include "programacao/_subnav.html" with active_tab="atividades" %}
+
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div class="programacao-header-bar">
+      <div class="flex flex-wrap items-center gap-2 mb-1">
+        <span class="badge badge-subtle-primary text-xs px-2.5 py-0.5">
+          {{ atividade.get_tipo_display }}
+        </span>
+        <span class="badge programacao-badge-indigo text-xs px-2.5 py-0.5">
+          {{ atividade.evento.titulo }}
+        </span>
+      </div>
+      <h1 class="programacao-title text-2xl font-bold mb-0">{{ atividade.titulo }}</h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="{% url 'programacao:lista_atividades' %}" class="btn btn-subtle-neutral btn-sm">
+        Voltar
+      </a>
+      {% if perms.palestrante.change_atividade %}
+        <a href="{% url 'programacao:editar_atividade' atividade.id %}" class="btn btn-primary btn-sm">
+          Editar
+        </a>
+      {% endif %}
+      {% if perms.palestrante.delete_atividade %}
+        <form
+          method="post"
+          action="{% url 'programacao:excluir_atividade' atividade.id %}"
+          onsubmit="return confirm('Confirma a exclusão deste registro?')"
+          class="inline m-0"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-subtle-danger btn-sm">
+            Excluir
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <div class="lg:col-span-2 flex flex-col gap-6">
+      <div class="card border border-subtle programacao-card-accent">
+        <div class="card-header">
+          <h2 class="text-base font-semibold mb-0">Detalhes da Atividade</h2>
+        </div>
+        <div class="card-body">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="programacao-detail-label">Tipo</div>
+              <div>{{ atividade.get_tipo_display }}</div>
+            </div>
+            <div>
+              <div class="programacao-detail-label">Evento Vinculado</div>
+              <div>{{ atividade.evento.titulo }}</div>
+            </div>
+            <div>
+              <div class="programacao-detail-label">Início</div>
+              <div>{{ atividade.inicio|date:"d/m/Y H:i" }}</div>
+            </div>
+            <div>
+              <div class="programacao-detail-label">Término</div>
+              <div>{{ atividade.fim|date:"d/m/Y H:i" }}</div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-subtle">
+            <div class="programacao-detail-label">Descrição</div>
+            {% if atividade.descricao %}
+              <p class="mb-0 whitespace-pre-line">{{ atividade.descricao }}</p>
+            {% else %}
+              <p class="text-muted mb-0">Nenhuma descrição informada.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <div class="card border border-subtle">
+        <div class="card-header flex items-center justify-between">
+          <h2 class="text-base font-semibold mb-0">Palestrantes Vinculados</h2>
+          <span class="badge programacao-badge-teal text-xs px-2 py-0.5">
+            {{ atividade.palestrantes.all|length }}
+          </span>
+        </div>
+        <div class="card-body">
+          {% if atividade.palestrantes.all %}
+            <div class="flex flex-col gap-3">
+              {% for palestrante in atividade.palestrantes.all %}
+                <div class="flex items-center gap-3 p-3 rounded-lg border border-subtle">
+                  <div class="programacao-avatar" aria-hidden="true">{{ palestrante.iniciais }}</div>
+                  <div class="min-w-0 flex-1">
+                    <a
+                      href="{% url 'programacao:detalhe_palestrante' palestrante.id %}"
+                      class="font-semibold text-default no-underline hover:underline block truncate"
+                    >
+                      {{ palestrante.nome }}
+                    </a>
+                    <div class="text-xs text-muted truncate">{{ palestrante.especialidade }}</div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-sm text-muted mb-0">Nenhum palestrante vinculado.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

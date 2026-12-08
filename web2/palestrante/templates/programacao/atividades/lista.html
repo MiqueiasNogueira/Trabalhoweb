@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Atividades - Programação{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'programacao/css/programacao.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="programacao-scope">
+  {% include "programacao/_subnav.html" with active_tab="atividades" %}
+
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div class="programacao-header-bar">
+      <h1 class="programacao-title text-2xl font-bold mb-1">Atividades da Programação</h1>
+      <p class="text-sm text-muted mb-0">
+        Acompanhe palestras, minicursos e workshops ordenados cronologicamente.
+      </p>
+    </div>
+
+    {% if perms.palestrante.add_atividade %}
+      <a href="{% url 'programacao:criar_atividade' %}" class="btn btn-primary">
+        + Nova Atividade
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="card border border-subtle programacao-card-accent">
+    <div class="card-body p-0">
+      <div class="overflow-x-auto">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Atividade</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Evento</th>
+              <th scope="col">Período</th>
+              <th scope="col">Palestrantes</th>
+              <th scope="col" class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in atividades %}
+              <tr>
+                <td>
+                  <a
+                    href="{% url 'programacao:detalhe_atividade' item.id %}"
+                    class="font-semibold text-default no-underline hover:underline"
+                  >
+                    {{ item.titulo }}
+                  </a>
+                </td>
+                <td>
+                  {% if item.tipo == 'palestra' %}
+                    <span class="badge badge-subtle-primary">{{ item.get_tipo_display }}</span>
+                  {% elif item.tipo == 'minicurso' %}
+                    <span class="badge badge-subtle-info">{{ item.get_tipo_display }}</span>
+                  {% elif item.tipo == 'workshop' %}
+                    <span class="badge programacao-badge-teal">{{ item.get_tipo_display }}</span>
+                  {% else %}
+                    <span class="badge badge-subtle-neutral">{{ item.get_tipo_display }}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <span class="badge programacao-badge-indigo">
+                    {{ item.evento.titulo }}
+                  </span>
+                </td>
+                <td class="text-sm">
+                  <div>{{ item.inicio|date:"d/m/Y H:i" }}</div>
+                  <div class="text-xs text-muted">até {{ item.fim|date:"d/m/Y H:i" }}</div>
+                </td>
+                <td class="text-sm">
+                  {% for palestrante in item.palestrantes.all %}
+                    <span class="badge badge-subtle-neutral me-1 mb-1">{{ palestrante.nome }}</span>
+                  {% empty %}
+                    <span class="text-muted">—</span>
+                  {% endfor %}
+                </td>
+                <td class="text-end">
+                  <div class="flex flex-wrap items-center justify-end gap-1.5">
+                    <a
+                      href="{% url 'programacao:detalhe_atividade' item.id %}"
+                      class="btn btn-subtle-primary btn-sm"
+                    >
+                      Detalhes
+                    </a>
+                    {% if perms.palestrante.change_atividade %}
+                      <a
+                        href="{% url 'programacao:editar_atividade' item.id %}"
+                        class="btn btn-subtle-secondary btn-sm"
+                      >
+                        Editar
+                      </a>
+                    {% endif %}
+                    {% if perms.palestrante.delete_atividade %}
+                      <form
+                        method="post"
+                        action="{% url 'programacao:excluir_atividade' item.id %}"
+                        onsubmit="return confirm('Confirma a exclusão deste registro?')"
+                        class="inline m-0"
+                      >
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-subtle-danger btn-sm">
+                          Excluir
+                        </button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6" class="p-6">
+                  <div class="programacao-empty-state">
+                    <h2 class="text-lg font-semibold mb-2">Nenhuma atividade cadastrada</h2>
+                    <p class="text-sm text-muted mb-4">
+                      Crie atividades vinculando palestrantes e horários para compor a programação.
+                    </p>
+                    {% if perms.palestrante.add_atividade %}
+                      <a href="{% url 'programacao:criar_atividade' %}" class="btn btn-primary btn-sm">
+                        Cadastrar primeira atividade
+                      </a>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ palestrante.nome }} - Palestrantes{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'programacao/css/programacao.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="programacao-scope">
+  {% include "programacao/_subnav.html" with active_tab="palestrantes" %}
+
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div class="flex items-center gap-4">
+      <div class="programacao-avatar programacao-avatar-lg" aria-hidden="true">
+        {{ palestrante.iniciais }}
+      </div>
+      <div>
+        <h1 class="programacao-title text-2xl font-bold mb-1">{{ palestrante.nome }}</h1>
+        <span class="badge programacao-badge-teal text-xs px-2.5 py-1">
+          {{ palestrante.especialidade }}
+        </span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="{% url 'programacao:lista_palestrantes' %}" class="btn btn-subtle-neutral btn-sm">
+        Voltar
+      </a>
+      {% if perms.palestrante.change_palestrante %}
+        <a href="{% url 'programacao:editar_palestrante' palestrante.id %}" class="btn btn-primary btn-sm">
+          Editar
+        </a>
+      {% endif %}
+      {% if perms.palestrante.delete_palestrante %}
+        <form
+          method="post"
+          action="{% url 'programacao:excluir_palestrante' palestrante.id %}"
+          onsubmit="return confirm('Confirma a exclusão deste registro?')"
+          class="inline m-0"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-subtle-danger btn-sm">
+            Excluir
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <div class="lg:col-span-2 flex flex-col gap-6">
+      <div class="card border border-subtle programacao-card-accent">
+        <div class="card-header">
+          <h2 class="text-base font-semibold mb-0">Informações do Palestrante</h2>
+        </div>
+        <div class="card-body">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <div class="programacao-detail-label">E-mail</div>
+              <div>{{ palestrante.email }}</div>
+            </div>
+            <div>
+              <div class="programacao-detail-label">Telefone</div>
+              <div>{{ palestrante.telefone|default:"Não informado" }}</div>
+            </div>
+            <div>
+              <div class="programacao-detail-label">Especialidade</div>
+              <div>{{ palestrante.especialidade }}</div>
+            </div>
+            <div>
+              <div class="programacao-detail-label">Instituição</div>
+              <div>{{ palestrante.instituicao|default:"Não informada" }}</div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-subtle">
+            <div class="programacao-detail-label">Biografia</div>
+            {% if palestrante.biografia %}
+              <p class="mb-0 whitespace-pre-line">{{ palestrante.biografia }}</p>
+            {% else %}
+              <p class="text-muted mb-0">Nenhuma biografia cadastrada.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <div class="card border border-subtle">
+        <div class="card-header flex items-center justify-between">
+          <h2 class="text-base font-semibold mb-0">Atividades Vinculadas</h2>
+          <span class="badge programacao-badge-indigo text-xs px-2 py-0.5">
+            {{ atividades|length }}
+          </span>
+        </div>
+        <div class="card-body">
+          {% if atividades %}
+            <div class="flex flex-col gap-3">
+              {% for atividade in atividades %}
+                <div class="p-3 rounded-lg border border-subtle">
+                  <div class="flex items-start justify-between gap-2 mb-1">
+                    <a
+                      href="{% url 'programacao:detalhe_atividade' atividade.id %}"
+                      class="font-semibold text-default no-underline hover:underline"
+                    >
+                      {{ atividade.titulo }}
+                    </a>
+                    <span class="badge badge-subtle-info text-xs">
+                      {{ atividade.get_tipo_display }}
+                    </span>
+                  </div>
+                  <div class="text-xs text-muted">
+                    <div>{{ atividade.inicio|date:"d/m/Y H:i" }} – {{ atividade.fim|date:"d/m/Y H:i" }}</div>
+                    <div class="mt-1">
+                      Evento: <strong>{{ atividade.evento.titulo }}</strong>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-sm text-muted mb-0">
+              Este palestrante ainda não está vinculado a nenhuma atividade.
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

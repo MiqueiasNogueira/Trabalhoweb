@@ -1,0 +1,26 @@
+<nav class="programacao-subnav" aria-label="Navegação do módulo Programação">
+  {% if perms.palestrante.view_atividade %}
+    <a
+      href="{% url 'programacao:lista_atividades' %}"
+      class="programacao-subnav-link {% if active_tab == 'atividades' %}active{% endif %}"
+    >
+      Atividades
+    </a>
+  {% endif %}
+  {% if perms.palestrante.view_palestrante %}
+    <a
+      href="{% url 'programacao:lista_palestrantes' %}"
+      class="programacao-subnav-link {% if active_tab == 'palestrantes' %}active{% endif %}"
+    >
+      Palestrantes
+    </a>
+  {% endif %}
+  {% if perms.palestrante.view_patrocinador %}
+    <a
+      href="{% url 'programacao:lista_patrocinadores' %}"
+      class="programacao-subnav-link {% if active_tab == 'patrocinadores' %}active{% endif %}"
+    >
+      Patrocinadores
+    </a>
+  {% endif %}
+</nav>
