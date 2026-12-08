@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ categoria.nome }} | Categorias{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'eventos/css/eventos.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="ev-hero flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <div class="mb-2 flex flex-wrap items-center gap-2">
+        <span class="badge badge-subtle-info">Categoria de Evento</span>
+        {% if categoria.ativo %}
+          <span class="badge badge-success">Ativo</span>
+        {% else %}
+          <span class="badge badge-danger">Inativo</span>
+        {% endif %}
+      </div>
+      <h1 class="mb-1 text-2xl font-semibold text-white">{{ categoria.nome }}</h1>
+      <p class="ev-hero-subtitle mb-0 text-sm">
+        {{ eventos_relacionados|length }} evento{{ eventos_relacionados|length|pluralize:"s" }} vinculado{{ eventos_relacionados|length|pluralize:"s" }}
+      </p>
+    </div>
+
+    <div class="ev-actions-inline">
+      <a href="{% url 'eventos:lista_categorias' %}" class="btn btn-outline-neutral bg-white/10 text-white border-white/30">Voltar</a>
+      {% if perms.eventos.change_categoriaevento %}
+        <a href="{% url 'eventos:editar_categoria' categoria.pk %}" class="btn btn-primary">Editar</a>
+      {% endif %}
+      {% if perms.eventos.delete_categoriaevento %}
+        <form
+          method="post"
+          action="{% url 'eventos:excluir_categoria' categoria.pk %}"
+          class="inline m-0"
+          onsubmit="return confirm('Confirma a exclusão deste registro?')"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Excluir</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card ev-card mb-6">
+    <div class="ev-card-header">
+      <h2 class="mb-0 text-base font-semibold">Detalhes da Categoria</h2>
+    </div>
+    <div class="card-body p-6">
+      <div class="mb-5">
+        <div class="ev-meta-label">Situação</div>
+        {% if categoria.ativo %}
+          <span class="badge badge-subtle-success">Ativo</span>
+        {% else %}
+          <span class="badge badge-subtle-danger">Inativo</span>
+        {% endif %}
+      </div>
+
+      <div class="mb-5">
+        <div class="ev-meta-label">Descrição</div>
+        {% if categoria.descricao %}
+          <p class="mb-0 whitespace-pre-line">{{ categoria.descricao }}</p>
+        {% else %}
+          <p class="mb-0 text-muted italic">Nenhuma descrição cadastrada.</p>
+        {% endif %}
+      </div>
+
+      <div class="grid gap-4 border-t border-subtle pt-4 text-xs text-muted sm:grid-cols-2">
+        <div>Criado em: {{ categoria.criado_em|date:"d/m/Y H:i" }}</div>
+        <div>Última atualização: {{ categoria.atualizado_em|date:"d/m/Y H:i" }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card ev-card">
+    <div class="ev-card-header flex flex-wrap items-center justify-between gap-2">
+      <h2 class="mb-0 text-base font-semibold">Eventos Vinculados</h2>
+      <span class="badge badge-subtle-primary">{{ eventos_relacionados|length }}</span>
+    </div>
+
+    {% if eventos_relacionados %}
+      <div class="overflow-x-auto">
+        <table class="table table-hover mb-0 align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Evento</th>
+              <th scope="col">Local</th>
+              <th scope="col">Início</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for evento in eventos_relacionados %}
+              <tr>
+                <td>
+                  <a href="{% url 'eventos:detalhe_evento' evento.pk %}" class="link link-hover link-primary font-medium">
+                    {{ evento.titulo }}
+                  </a>
+                </td>
+                <td>{{ evento.local.nome }}</td>
+                <td class="whitespace-nowrap text-sm">{{ evento.data_inicio|date:"d/m/Y H:i" }}</td>
+                <td>
+                  {% if evento.status == 'planejado' %}
+                    <span class="badge badge-subtle-info">{{ evento.get_status_display }}</span>
+                  {% elif evento.status == 'em_andamento' %}
+                    <span class="badge badge-subtle-success">{{ evento.get_status_display }}</span>
+                  {% elif evento.status == 'encerrado' %}
+                    <span class="badge badge-subtle-neutral">{{ evento.get_status_display }}</span>
+                  {% else %}
+                    <span class="badge badge-subtle-danger">{{ evento.get_status_display }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="text-center text-muted py-6">Nenhum evento vinculado a esta categoria.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="ev-empty-state">
+        <p class="mb-0 text-sm text-muted">Nenhum evento está vinculado a esta categoria no momento.</p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

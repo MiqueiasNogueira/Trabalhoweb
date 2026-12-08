@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ local.nome }} | Locais{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'eventos/css/eventos.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="ev-hero flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <div class="mb-2 flex flex-wrap items-center gap-2">
+        <span class="badge badge-subtle-info">Local de Evento</span>
+        {% if local.ativo %}
+          <span class="badge badge-success">Ativo</span>
+        {% else %}
+          <span class="badge badge-danger">Inativo</span>
+        {% endif %}
+      </div>
+      <h1 class="mb-1 text-2xl font-semibold text-white">{{ local.nome }}</h1>
+      <p class="ev-hero-subtitle mb-0 text-sm">{{ local.endereco }}</p>
+    </div>
+
+    <div class="ev-actions-inline">
+      <a href="{% url 'eventos:lista_locais' %}" class="btn btn-outline-neutral bg-white/10 text-white border-white/30">Voltar</a>
+      {% if perms.eventos.change_local %}
+        <a href="{% url 'eventos:editar_local' local.pk %}" class="btn btn-primary">Editar</a>
+      {% endif %}
+      {% if perms.eventos.delete_local %}
+        <form
+          method="post"
+          action="{% url 'eventos:excluir_local' local.pk %}"
+          class="inline m-0"
+          onsubmit="return confirm('Confirma a exclusão deste registro?')"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Excluir</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-3 mb-6">
+    <div class="ev-meta-box md:col-span-2">
+      <div class="ev-meta-label">Endereço</div>
+      <div class="font-semibold">{{ local.endereco }}</div>
+    </div>
+    <div class="ev-meta-box">
+      <div class="ev-meta-label">Capacidade Máxima</div>
+      <div class="mt-1">
+        <span class="ev-capacity-pill">{{ local.capacidade_maxima }} lugar{{ local.capacidade_maxima|pluralize:"es" }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card ev-card mb-6">
+    <div class="ev-card-header">
+      <h2 class="mb-0 text-base font-semibold">Detalhes do Local</h2>
+    </div>
+    <div class="card-body p-6">
+      <div class="mb-5">
+        <div class="ev-meta-label">Descrição</div>
+        {% if local.descricao %}
+          <p class="mb-0 whitespace-pre-line">{{ local.descricao }}</p>
+        {% else %}
+          <p class="mb-0 text-muted italic">Nenhuma descrição cadastrada para este local.</p>
+        {% endif %}
+      </div>
+
+      <div class="grid gap-4 border-t border-subtle pt-4 text-xs text-muted sm:grid-cols-2">
+        <div>Criado em: {{ local.criado_em|date:"d/m/Y H:i" }}</div>
+        <div>Última atualização: {{ local.atualizado_em|date:"d/m/Y H:i" }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card ev-card">
+    <div class="ev-card-header flex flex-wrap items-center justify-between gap-2">
+      <h2 class="mb-0 text-base font-semibold">Eventos Agendados Neste Local</h2>
+      <span class="badge badge-subtle-primary">{{ eventos_relacionados|length }}</span>
+    </div>
+
+    {% if eventos_relacionados %}
+      <div class="overflow-x-auto">
+        <table class="table table-hover mb-0 align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Evento</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Início</th>
+              <th scope="col">Vagas</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for evento in eventos_relacionados %}
+              <tr>
+                <td>
+                  <a href="{% url 'eventos:detalhe_evento' evento.pk %}" class="link link-hover link-primary font-medium">
+                    {{ evento.titulo }}
+                  </a>
+                </td>
+                <td>{{ evento.categoria.nome }}</td>
+                <td class="whitespace-nowrap text-sm">{{ evento.data_inicio|date:"d/m/Y H:i" }}</td>
+                <td>
+                  <span class="ev-capacity-pill">{{ evento.vagas }} / {{ local.capacidade_maxima }}</span>
+                </td>
+                <td>
+                  {% if evento.status == 'planejado' %}
+                    <span class="badge badge-subtle-info">{{ evento.get_status_display }}</span>
+                  {% elif evento.status == 'em_andamento' %}
+                    <span class="badge badge-subtle-success">{{ evento.get_status_display }}</span>
+                  {% elif evento.status == 'encerrado' %}
+                    <span class="badge badge-subtle-neutral">{{ evento.get_status_display }}</span>
+                  {% else %}
+                    <span class="badge badge-subtle-danger">{{ evento.get_status_display }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="5" class="text-center text-muted py-6">Nenhum evento agendado para este local.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="ev-empty-state">
+        <p class="mb-0 text-sm text-muted">Nenhum evento está agendado para este local no momento.</p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titulo_pagina }} | Gestão de Eventos{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'eventos/css/eventos.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="ev-form-wrapper">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 class="mb-1 text-2xl font-semibold">{{ titulo_pagina }}</h1>
+        <p class="mb-0 text-sm text-muted">
+          Informe os dados da categoria. Campos marcados com <span class="ev-required-mark">*</span> são obrigatórios.
+        </p>
+      </div>
+      <a href="{% url 'eventos:lista_categorias' %}" class="btn btn-outline-neutral btn-sm">Voltar à lista</a>
+    </div>
+
+    <div class="card ev-card">
+      <div class="ev-card-header">
+        <h2 class="mb-0 text-base font-semibold">
+          {% if categoria %}Atualizar categoria "{{ categoria.nome }}"{% else %}Dados da Categoria{% endif %}
+        </h2>
+      </div>
+
+      <div class="card-body p-6">
+        <form
+          method="post"
+          action="{% if categoria %}{% url 'eventos:editar_categoria' categoria.pk %}{% else %}{% url 'eventos:criar_categoria' %}{% endif %}"
+          novalidate
+        >
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-subtle-danger mb-5" role="alert">
+              <ul class="mb-0 ps-4">
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <div class="grid gap-5">
+            <div class="form-field">
+              <label for="{{ form.nome.id_for_label }}" class="form-label">
+                {{ form.nome.label }}<span class="ev-required-mark">*</span>
+              </label>
+              {{ form.nome }}
+              {% for error in form.nome.errors %}
+                <div class="ev-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="form-field">
+              <label for="{{ form.descricao.id_for_label }}" class="form-label">
+                {{ form.descricao.label }}
+              </label>
+              {{ form.descricao }}
+              {% for error in form.descricao.errors %}
+                <div class="ev-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="form-check flex items-center gap-2">
+              <label for="{{ form.ativo.id_for_label }}" class="form-check-input-wrapper">
+                {{ form.ativo }}
+              </label>
+              <label for="{{ form.ativo.id_for_label }}" class="form-check-label">
+                {{ form.ativo.label }} (categoria disponível para novos eventos)
+              </label>
+              {% for error in form.ativo.errors %}
+                <div class="ev-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-subtle pt-4">
+            <a href="{% url 'eventos:lista_categorias' %}" class="btn btn-outline-neutral">Cancelar</a>
+            <button type="submit" class="btn btn-primary">
+              {% if categoria %}Salvar Alterações{% else %}Cadastrar Categoria{% endif %}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

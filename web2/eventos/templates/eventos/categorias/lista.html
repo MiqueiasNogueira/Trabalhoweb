@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categorias de Evento | Gestão de Eventos{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'eventos/css/eventos.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="ev-hero flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <span class="badge badge-subtle-info mb-2">Organização</span>
+      <h1 class="mb-1 text-2xl font-semibold text-white">Categorias de Evento</h1>
+      <p class="ev-hero-subtitle mb-0 text-sm">
+        Classifique os eventos acadêmicos por tipo, modalidade ou temática.
+      </p>
+    </div>
+    {% if perms.eventos.add_categoriaevento %}
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="{% url 'eventos:criar_categoria' %}" class="btn btn-primary">
+          + Nova Categoria
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <nav class="ev-subnav" aria-label="Navegação do módulo Eventos">
+    <a href="{% url 'eventos:lista_eventos' %}" class="ev-subnav-link">Eventos</a>
+    <a href="{% url 'eventos:lista_categorias' %}" class="ev-subnav-link ev-active">Categorias</a>
+    <a href="{% url 'eventos:lista_locais' %}" class="ev-subnav-link">Locais</a>
+  </nav>
+
+  <div class="card ev-card">
+    <div class="ev-card-header flex flex-wrap items-center justify-between gap-2">
+      <h2 class="mb-0 text-base font-semibold">Listagem de Categorias</h2>
+      <span class="badge badge-subtle-primary">{{ categorias|length }} registro{{ categorias|length|pluralize:"s" }}</span>
+    </div>
+
+    {% if categorias %}
+      <div class="overflow-x-auto">
+        <table class="table table-hover mb-0 align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">Descrição</th>
+              <th scope="col">Situação</th>
+              <th scope="col">Atualizado em</th>
+              <th scope="col" class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for categoria in categorias %}
+              <tr>
+                <td>
+                  <a href="{% url 'eventos:detalhe_categoria' categoria.pk %}" class="link link-hover link-primary font-medium">
+                    {{ categoria.nome }}
+                  </a>
+                </td>
+                <td class="text-sm text-muted">
+                  {% if categoria.descricao %}
+                    {{ categoria.descricao|truncatechars:80 }}
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+                <td>
+                  {% if categoria.ativo %}
+                    <span class="badge badge-subtle-success">Ativo</span>
+                  {% else %}
+                    <span class="badge badge-subtle-danger">Inativo</span>
+                  {% endif %}
+                </td>
+                <td class="whitespace-nowrap text-sm">{{ categoria.atualizado_em|date:"d/m/Y H:i" }}</td>
+                <td class="text-end">
+                  <div class="ev-actions-inline justify-end">
+                    <a href="{% url 'eventos:detalhe_categoria' categoria.pk %}" class="btn btn-subtle-info btn-sm">Detalhes</a>
+                    {% if perms.eventos.change_categoriaevento %}
+                      <a href="{% url 'eventos:editar_categoria' categoria.pk %}" class="btn btn-subtle-primary btn-sm">Editar</a>
+                    {% endif %}
+                    {% if perms.eventos.delete_categoriaevento %}
+                      <form
+                        method="post"
+                        action="{% url 'eventos:excluir_categoria' categoria.pk %}"
+                        class="inline m-0"
+                        onsubmit="return confirm('Confirma a exclusão deste registro?')"
+                      >
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-subtle-danger btn-sm">Excluir</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="5" class="text-center text-muted py-6">Nenhuma categoria cadastrada.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="ev-empty-state">
+        <div class="ev-empty-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M4 11V4h7v7zm0 9v-7h7v7zm9-9V4h7v7zm0 9v-7h7v7zM6 9h3V6H6zm9 0h3V6h-3zm0 9h3v-3h-3zm-9 0h3v-3H6z"/>
+          </svg>
+        </div>
+        <h3 class="mb-1 text-lg font-semibold">Nenhuma categoria cadastrada</h3>
+        <p class="mb-4 text-sm text-muted">
+          Cadastre categorias como Simpósio, Workshop ou Palestra para organizar seus eventos.
+        </p>
+        {% if perms.eventos.add_categoriaevento %}
+          <a href="{% url 'eventos:criar_categoria' %}" class="btn btn-primary">Cadastrar Categoria</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

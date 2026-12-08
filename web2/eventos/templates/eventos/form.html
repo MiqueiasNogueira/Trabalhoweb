@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titulo_pagina }} | Gestão de Eventos{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'eventos/css/eventos.css' %}" />
+{% endblock %}
+
+{% block content %}
+  <div class="ev-form-wrapper">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 class="mb-1 text-2xl font-semibold">{{ titulo_pagina }}</h1>
+        <p class="mb-0 text-sm text-muted">
+          Preencha os dados do evento. Campos marcados com <span class="ev-required-mark">*</span> são obrigatórios.
+        </p>
+      </div>
+      <a href="{% url 'eventos:lista_eventos' %}" class="btn btn-outline-neutral btn-sm">Voltar à lista</a>
+    </div>
+
+    <div class="card ev-card">
+      <div class="ev-card-header">
+        <h2 class="mb-0 text-base font-semibold">
+          {% if evento %}Atualizar dados de "{{ evento.titulo }}"{% else %}Dados do Evento{% endif %}
+        </h2>
+      </div>
+
+      <div class="card-body p-6">
+        <form
+          method="post"
+          action="{% if evento %}{% url 'eventos:editar_evento' evento.pk %}{% else %}{% url 'eventos:criar_evento' %}{% endif %}"
+          novalidate
+        >
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-subtle-danger mb-5" role="alert">
+              <ul class="mb-0 ps-4">
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <div class="grid gap-5">
+            <div class="form-field">
+              <label for="{{ form.titulo.id_for_label }}" class="form-label">
+                {{ form.titulo.label }}<span class="ev-required-mark">*</span>
+              </label>
+              {{ form.titulo }}
+              {% for error in form.titulo.errors %}
+                <div class="ev-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-2">
+              <div class="form-field">
+                <label for="{{ form.categoria.id_for_label }}" class="form-label">
+                  {{ form.categoria.label }}<span class="ev-required-mark">*</span>
+                </label>
+                {{ form.categoria }}
+                {% for error in form.categoria.errors %}
+                  <div class="ev-field-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="form-field">
+                <label for="{{ form.local.id_for_label }}" class="form-label">
+                  {{ form.local.label }}<span class="ev-required-mark">*</span>
+                </label>
+                {{ form.local }}
+                {% for error in form.local.errors %}
+                  <div class="ev-field-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-2">
+              <div class="form-field">
+                <label for="{{ form.data_inicio.id_for_label }}" class="form-label">
+                  {{ form.data_inicio.label }}<span class="ev-required-mark">*</span>
+                </label>
+                {{ form.data_inicio }}
+                <small class="text-xs text-muted">Formato 24h (dd/mm/aaaa hh:mm).</small>
+                {% for error in form.data_inicio.errors %}
+                  <div class="ev-field-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="form-field">
+                <label for="{{ form.data_fim.id_for_label }}" class="form-label">
+                  {{ form.data_fim.label }}<span class="ev-required-mark">*</span>
+                </label>
+                {{ form.data_fim }}
+                <small class="text-xs text-muted">Deve ser posterior à data e hora de início.</small>
+                {% for error in form.data_fim.errors %}
+                  <div class="ev-field-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-2">
+              <div class="form-field">
+                <label for="{{ form.vagas.id_for_label }}" class="form-label">
+                  {{ form.vagas.label }}<span class="ev-required-mark">*</span>
+                </label>
+                {{ form.vagas }}
+                <small class="text-xs text-muted">Não pode exceder a capacidade máxima do local selecionado.</small>
+                {% for error in form.vagas.errors %}
+                  <div class="ev-field-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="form-field">
+                <label for="{{ form.status.id_for_label }}" class="form-label">
+                  {{ form.status.label }}<span class="ev-required-mark">*</span>
+                </label>
+                {{ form.status }}
+                {% for error in form.status.errors %}
+                  <div class="ev-field-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="{{ form.descricao.id_for_label }}" class="form-label">
+                {{ form.descricao.label }}
+              </label>
+              {{ form.descricao }}
+              {% for error in form.descricao.errors %}
+                <div class="ev-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-subtle pt-4">
+            <a href="{% url 'eventos:lista_eventos' %}" class="btn btn-outline-neutral">Cancelar</a>
+            <button type="submit" class="btn btn-primary">
+              {% if evento %}Salvar Alterações{% else %}Cadastrar Evento{% endif %}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
