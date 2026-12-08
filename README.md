@@ -8,9 +8,9 @@ Projeto desenvolvido para a disciplina **Laboratório de Programação Web I (LP
 
 ## Integrantes da Equipe
 
-- **Miqueias** — Módulo `eventos` (Eventos, Categorias de Evento e Locais)
+- **Miqueias Nogueira Santos** — Módulo `eventos` (Eventos, Categorias de Evento e Locais)
 - **Ana Rode** — Módulo `palestrante` / Programação (Palestrantes, Atividades e Patrocinadores)
-- **Heitor** — Módulo `participante` (Usuários Participantes e Inscrições em Eventos)
+- **Heitor Fernandes Silva** — Módulo `participante` (Usuários Participantes e Inscrições em Eventos)
 
 ---
 
@@ -43,7 +43,7 @@ O sistema é dividido em três aplicativos Django integrados ao banco de dados M
 O diagrama de classes UML fiel aos 10 models implementados (atributos, tipos, PKs, FKs, chaves únicas, multiplicidades, tabelas intermediárias e relações entre aplicações) está disponível em:
 
 - **Imagem principal (PNG):** [docs/diagrama_classes.png](docs/diagrama_classes.png)
-- **Fontes editáveis:** [docs/diagrama_classes.puml](docs/diagrama_classes.puml) | [docs/diagrama_classes.svg](docs/diagrama_classes.svg)
+- **Versão vetorial (SVG):** [docs/diagrama_classes.svg](docs/diagrama_classes.svg)
 
 ![Diagrama de Classes — Sistema de Gestão de Eventos](docs/diagrama_classes.png)
 
@@ -71,16 +71,12 @@ O diagrama de classes UML fiel aos 10 models implementados (atributos, tipos, PK
 ├── docker-compose.yml
 ├── requirements.txt
 ├── README.md
-├── RELATORIO_AUDITORIA_FINAL.md
-├── REGISTRO_DE_ALTERACOES.md
-├── ROTEIRO_DE_TESTES_MANUAIS.md
 ├── docker/
 │   └── mysql/
 │       └── init/
 │           └── 01-grant-test-db.sh   # Concede ao usuário da app permissão restrita no banco de testes
 ├── docs/
 │   ├── diagrama_classes.png          # Diagrama de Classes UML (arquivo principal)
-│   ├── diagrama_classes.puml         # Código-fonte PlantUML editável
 │   └── diagrama_classes.svg          # Vetor SVG de origem
 ├── templates/
 │   └── hummingbird-ui-kit-v1.0.0/hummingbird-ui-kit/dist/   # Assets estáticos (CSS/JS/favicon)
@@ -124,8 +120,8 @@ Esta é a forma mais direta e validada para avaliação: provisiona automaticame
 
 1. **Clonar o repositório e acessar a pasta raiz:**
    ```bash
-   git clone <URL_DO_REPOSITORIO_PENDENTE>
-   cd <PASTA_DO_PROJETO>
+   git clone https://github.com/MiqueiasNogueira/Trabalhoweb.git
+   cd Trabalhoweb
    ```
 
 2. **Configurar o arquivo de variáveis de ambiente `.env`:**
@@ -167,8 +163,8 @@ Esta é a forma mais direta e validada para avaliação: provisiona automaticame
 
 1. **Clonar o repositório e entrar na pasta raiz:**
    ```bash
-   git clone <URL_DO_REPOSITORIO_PENDENTE>
-   cd <PASTA_DO_PROJETO>
+   git clone https://github.com/MiqueiasNogueira/Trabalhoweb.git
+   cd Trabalhoweb
    ```
 
 2. **Criar e ativar o ambiente virtual:**
