@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscrição em Evento | Participantes{% endblock %}
+
+{% block content %}
+  <div class="max-w-2xl mx-auto space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="badge badge-subtle-primary mb-2">Módulo de Participantes</span>
+        <h1 class="text-2xl font-bold text-default mb-1">Inscrição em Evento</h1>
+        <p class="text-sm text-muted mb-0">
+          Selecione o participante e informe o evento para confirmar a inscrição.
+        </p>
+      </div>
+      {% if perms.participante.view_participante %}
+        <a href="{% url 'participante:listar_inscricoes' %}" class="btn btn-subtle-primary btn-sm">
+          Ver Eventos Inscritos
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header flex items-center justify-between gap-3">
+        <div>
+          <h2 class="card-title text-base font-semibold mb-0">Dados da Inscrição</h2>
+          <p class="card-subtitle text-xs text-muted mb-0">
+            Preencha os campos obrigatórios abaixo para registrar sua participação.
+          </p>
+        </div>
+        <span class="badge badge-subtle-neutral text-xs">
+          {{ total_usuarios }} usuário{{ total_usuarios|pluralize }} cadastrado{{ total_usuarios|pluralize }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        {% if form.errors %}
+          <div class="alert alert-subtle-danger items-start mb-5" role="alert">
+            <svg class="alert-icon shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M12 17q.425 0 .713-.288T13 16t-.288-.712T12 15t-.712.288T11 16t.288.713T12 17m-1-4h2V7h-2zm1 9q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8"/>
+            </svg>
+            <div>
+              <h6 class="font-semibold mb-1">Verifique os erros no formulário de inscrição:</h6>
+              <ul class="list-disc ps-5 mb-0 text-sm space-y-1">
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+                {% for field in form %}
+                  {% for error in field.errors %}
+                    <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if total_usuarios == 0 %}
+          <div class="alert alert-subtle-warning items-start mb-5" role="alert">
+            <svg class="alert-icon shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M2.725 21q-.275 0-.5-.137t-.35-.363t-.137-.488t.137-.512l9.25-16q.15-.25.388-.375T12 3t.488.125t.387.375l9.25 16q.15.25.138.513t-.138.487t-.35.363t-.5.137zm1.725-2h15.1L12 6zM12 18q.425 0 .713-.288T13 17t-.288-.712T12 16t-.712.288T11 17t.288.713T12 18m0-3q.425 0 .713-.288T13 14v-3q0-.425-.288-.712T12 10t-.712.288T11 11v3q0 .425.288.713T12 15"/>
+            </svg>
+            <div>
+              <h6 class="font-semibold mb-1">Nenhum usuário cadastrado ainda</h6>
+              <p class="mb-0 text-sm">
+                Cadastre um usuário no painel abaixo antes de efetuar a primeira inscrição em um evento.
+              </p>
+            </div>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'participante:cadastrar_participante' %}" class="space-y-4" novalidate>
+          {% csrf_token %}
+
+          <div class="form-field">
+            <label for="{{ form.matricula.id_for_label }}" class="form-label font-medium">
+              {{ form.matricula.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.matricula }}
+            {% if form.matricula.errors %}
+              <div class="text-danger text-xs mt-1">
+                {% for error in form.matricula.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="{{ form.evento.id_for_label }}" class="form-label font-medium">
+              {{ form.evento.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.evento }}
+            {% if form.evento.errors %}
+              <div class="text-danger text-xs mt-1">
+                {% for error in form.evento.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="{{ form.status.id_for_label }}" class="form-label font-medium">
+              {{ form.status.label }}
+            </label>
+            {{ form.status }}
+            {% if form.status.errors %}
+              <div class="text-danger text-xs mt-1">
+                {% for error in form.status.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-subtle">
+            {% if perms.participante.view_participante %}
+              <a href="{% url 'participante:listar_inscricoes' %}" class="btn btn-outline-neutral">
+                Ver Eventos Inscritos
+              </a>
+            {% endif %}
+            <button type="submit" class="btn btn-primary">
+              Confirmar Inscrição
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if perms.participante.add_usuario %}
+    <div class="card shadow-sm">
+      <div class="card-header flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="card-title text-base font-semibold mb-0">Cadastrar Novo Usuário</h2>
+          <p class="card-subtitle text-xs text-muted mb-0">
+            Precisa inscrever um novo participante que ainda não está na lista?
+          </p>
+        </div>
+        <button
+          type="button"
+          class="btn btn-subtle-neutral btn-sm"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapseCadastroUsuario"
+          aria-expanded="{% if mostrar_cadastro_usuario or total_usuarios == 0 %}true{% else %}false{% endif %}"
+          aria-controls="collapseCadastroUsuario"
+        >
+          Alternar formulário
+        </button>
+      </div>
+
+      <div
+        class="collapse {% if mostrar_cadastro_usuario or total_usuarios == 0 %}show{% endif %}"
+        id="collapseCadastroUsuario"
+      >
+        <div class="card-body">
+          {% if usuario_form.errors %}
+            <div class="alert alert-subtle-danger items-start mb-5" role="alert">
+              <svg class="alert-icon shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M12 17q.425 0 .713-.288T13 16t-.288-.712T12 15t-.712.288T11 16t.288.713T12 17m-1-4h2V7h-2zm1 9q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8"/>
+              </svg>
+              <div>
+                <h6 class="font-semibold mb-1">Verifique os erros no cadastro do usuário:</h6>
+                <ul class="list-disc ps-5 mb-0 text-sm space-y-1">
+                  {% for error in usuario_form.non_field_errors %}
+                    <li>{{ error }}</li>
+                  {% endfor %}
+                  {% for field in usuario_form %}
+                    {% for error in field.errors %}
+                      <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                    {% endfor %}
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          {% endif %}
+
+          <form method="post" action="{% url 'participante:cadastrar_participante' %}" class="space-y-4" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="usuario" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="form-field sm:col-span-2">
+                <label for="{{ usuario_form.nome.id_for_label }}" class="form-label font-medium">
+                  {{ usuario_form.nome.label }} <span class="text-danger">*</span>
+                </label>
+                {{ usuario_form.nome }}
+                {% if usuario_form.nome.errors %}
+                  <div class="text-danger text-xs mt-1">
+                    {% for error in usuario_form.nome.errors %}{{ error }}{% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="form-field">
+                <label for="{{ usuario_form.matricula.id_for_label }}" class="form-label font-medium">
+                  {{ usuario_form.matricula.label }} <span class="text-danger">*</span>
+                </label>
+                {{ usuario_form.matricula }}
+                {% if usuario_form.matricula.errors %}
+                  <div class="text-danger text-xs mt-1">
+                    {% for error in usuario_form.matricula.errors %}{{ error }}{% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="form-field">
+                <label for="{{ usuario_form.cpf.id_for_label }}" class="form-label font-medium">
+                  {{ usuario_form.cpf.label }} <span class="text-danger">*</span>
+                </label>
+                {{ usuario_form.cpf }}
+                {% if usuario_form.cpf.errors %}
+                  <div class="text-danger text-xs mt-1">
+                    {% for error in usuario_form.cpf.errors %}{{ error }}{% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="form-field">
+                <label for="{{ usuario_form.email.id_for_label }}" class="form-label font-medium">
+                  {{ usuario_form.email.label }} <span class="text-danger">*</span>
+                </label>
+                {{ usuario_form.email }}
+                {% if usuario_form.email.errors %}
+                  <div class="text-danger text-xs mt-1">
+                    {% for error in usuario_form.email.errors %}{{ error }}{% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="form-field">
+                <label for="{{ usuario_form.senha.id_for_label }}" class="form-label font-medium">
+                  {{ usuario_form.senha.label }} <span class="text-danger">*</span>
+                </label>
+                {{ usuario_form.senha }}
+                {% if usuario_form.senha.errors %}
+                  <div class="text-danger text-xs mt-1">
+                    {% for error in usuario_form.senha.errors %}{{ error }}{% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-3 border-t border-subtle">
+              <button type="submit" class="btn btn-subtle-primary">
+                Cadastrar Usuário
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+{% endblock %}
