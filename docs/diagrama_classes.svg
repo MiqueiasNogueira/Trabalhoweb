@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1340" viewBox="0 0 2000 1340">
+<defs>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+  </marker>
+  <marker id="arrow-cross" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="2000" height="1340" fill="#f8fafc"/>
+<rect x="28" y="18" width="1944" height="74" rx="10" fill="#0f172a"/>
+<text x="54" y="50" font-size="23" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Diagrama de Classes UML — Sistema de Gestão de Eventos (Django / LPW I)</text>
+<text x="54" y="75" font-size="13.5" fill="#cbd5e1" font-family="Inter, DejaVu Sans, sans-serif">10 Models em 3 Aplicações Django (eventos, palestrante, participante)  •  Relacionamentos 1:N, N:N, Tabelas Intermediárias e Restrições de Integridade</text>
+<rect x="28" y="112" width="614" height="1080" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+<rect x="28" y="112" width="335" height="32" rx="8" fill="#1d4ed8"/>
+<text x="44" y="133" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» app: eventos (Miqueias)</text>
+<rect x="742" y="112" width="1230" height="695" rx="12" fill="#eef2ff" stroke="#a5b4fc" stroke-width="2"/>
+<rect x="742" y="112" width="490" height="32" rx="8" fill="#4338ca"/>
+<text x="758" y="133" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» app: palestrante / Programação (Ana Rode)</text>
+<rect x="742" y="838" width="1230" height="354" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+<rect x="742" y="838" width="355" height="32" rx="8" fill="#047857"/>
+<text x="758" y="859" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» app: participante (Heitor)</text>
+<rect x="49" y="172" width="256" height="209" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="46" y="168" width="256" height="209" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.8"/>
+<path d="M54,168 H294 Q302,168 302,176 V206 H46 V176 Q46,168 54,168 Z" fill="#1e40af"/>
+<line x1="46" y1="206" x2="302" y2="206" stroke="#1e40af" stroke-width="1.4"/>
+<text x="174.0" y="193" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">CategoriaEvento</text>
+<rect x="58" y="215" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="74.0" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="97" y="227" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<rect x="58" y="236" width="32" height="15" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.8"/>
+<text x="74.0" y="247" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="DejaVu Sans Mono, monospace">UK</text>
+<text x="97" y="248" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">nome</tspan><tspan fill="#475569"> : CharField(100)</tspan></text>
+<circle cx="63" cy="264.5" r="2.3" fill="#94a3b8"/>
+<text x="72" y="269" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">descricao</tspan><tspan fill="#475569"> : TextField [blank]</tspan></text>
+<circle cx="63" cy="285.5" r="2.3" fill="#94a3b8"/>
+<text x="72" y="290" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">ativo</tspan><tspan fill="#475569"> : BooleanField = True</tspan></text>
+<circle cx="63" cy="306.5" r="2.3" fill="#94a3b8"/>
+<text x="72" y="311" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">criado_em</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<circle cx="63" cy="327.5" r="2.3" fill="#94a3b8"/>
+<text x="72" y="332" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">atualizado_em</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<line x1="46" y1="346" x2="302" y2="346" stroke="#1e40af" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="58" y="363" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">ordering: [nome]</text>
+<rect x="321" y="172" width="308" height="251" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="318" y="168" width="308" height="251" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.8"/>
+<path d="M326,168 H618 Q626,168 626,176 V206 H318 V176 Q318,168 326,168 Z" fill="#1e40af"/>
+<line x1="318" y1="206" x2="626" y2="206" stroke="#1e40af" stroke-width="1.4"/>
+<text x="472.0" y="193" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Local</text>
+<rect x="330" y="215" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="346.0" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="369" y="227" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<circle cx="335" cy="243.5" r="2.3" fill="#94a3b8"/>
+<text x="344" y="248" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">nome</tspan><tspan fill="#475569"> : CharField(120)</tspan></text>
+<circle cx="335" cy="264.5" r="2.3" fill="#94a3b8"/>
+<text x="344" y="269" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">endereco</tspan><tspan fill="#475569"> : CharField(255)</tspan></text>
+<circle cx="335" cy="285.5" r="2.3" fill="#94a3b8"/>
+<text x="344" y="290" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">capacidade_maxima</tspan><tspan fill="#475569"> : PositiveInt (&gt;=1)</tspan></text>
+<circle cx="335" cy="306.5" r="2.3" fill="#94a3b8"/>
+<text x="344" y="311" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">descricao</tspan><tspan fill="#475569"> : TextField [blank]</tspan></text>
+<circle cx="335" cy="327.5" r="2.3" fill="#94a3b8"/>
+<text x="344" y="332" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">ativo</tspan><tspan fill="#475569"> : BooleanField = True</tspan></text>
+<circle cx="335" cy="348.5" r="2.3" fill="#94a3b8"/>
+<text x="344" y="353" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">criado_em</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<circle cx="335" cy="369.5" r="2.3" fill="#94a3b8"/>
+<text x="344" y="374" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">atualizado_em</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<line x1="318" y1="388" x2="626" y2="388" stroke="#1e40af" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="330" y="405" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">+ clean(): cap &gt;= max(evento.vagas)</text>
+<rect x="107" y="519" width="476" height="333" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="104" y="515" width="476" height="333" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.8"/>
+<path d="M112,515 H572 Q580,515 580,523 V553 H104 V523 Q104,515 112,515 Z" fill="#172554"/>
+<line x1="104" y1="553" x2="580" y2="553" stroke="#1e40af" stroke-width="1.4"/>
+<text x="342.0" y="540" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Evento</text>
+<rect x="116" y="562" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="132.0" y="573" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="155" y="574" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<circle cx="121" cy="590.5" r="2.3" fill="#94a3b8"/>
+<text x="130" y="595" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">titulo</tspan><tspan fill="#475569"> : CharField(150)</tspan></text>
+<circle cx="121" cy="611.5" r="2.3" fill="#94a3b8"/>
+<text x="130" y="616" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">descricao</tspan><tspan fill="#475569"> : TextField [blank]</tspan></text>
+<rect x="116" y="625" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="132.0" y="636" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="155" y="637" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">categoria</tspan><tspan fill="#475569"> : FK(CategoriaEvento) PROTECT</tspan></text>
+<rect x="116" y="646" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="132.0" y="657" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="155" y="658" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">local</tspan><tspan fill="#475569"> : FK(Local) PROTECT</tspan></text>
+<circle cx="121" cy="674.5" r="2.3" fill="#94a3b8"/>
+<text x="130" y="679" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">data_inicio</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<circle cx="121" cy="695.5" r="2.3" fill="#94a3b8"/>
+<text x="130" y="700" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">data_fim</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<circle cx="121" cy="716.5" r="2.3" fill="#94a3b8"/>
+<text x="130" y="721" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">vagas</tspan><tspan fill="#475569"> : PositiveIntegerField (&gt;=1)</tspan></text>
+<circle cx="121" cy="737.5" r="2.3" fill="#94a3b8"/>
+<text x="130" y="742" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">status</tspan><tspan fill="#475569"> : CharField(20) [4 choices]</tspan></text>
+<circle cx="121" cy="758.5" r="2.3" fill="#94a3b8"/>
+<text x="130" y="763" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">criado_em</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<circle cx="121" cy="779.5" r="2.3" fill="#94a3b8"/>
+<text x="130" y="784" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">atualizado_em</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<line x1="104" y1="798" x2="580" y2="798" stroke="#1e40af" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="116" y="815" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">status: planejado | em_andamento | encerrado | cancelado</text>
+<text x="116" y="834" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">+ clean(): data_fim &gt; data_inicio, vagas &lt;= local.cap, ativos</text>
+<rect x="773" y="204" width="355" height="270" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="770" y="200" width="355" height="270" rx="8" fill="#ffffff" stroke="#4338ca" stroke-width="1.8"/>
+<path d="M778,200 H1117 Q1125,200 1125,208 V238 H770 V208 Q770,200 778,200 Z" fill="#3730a3"/>
+<line x1="770" y1="238" x2="1125" y2="238" stroke="#4338ca" stroke-width="1.4"/>
+<text x="947.5" y="225" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Atividade</text>
+<rect x="782" y="247" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="798.0" y="258" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="821" y="259" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<rect x="782" y="268" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="798.0" y="279" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="821" y="280" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">evento</tspan><tspan fill="#475569"> : FK(eventos.Evento) PROTECT</tspan></text>
+<circle cx="787" cy="296.5" r="2.3" fill="#94a3b8"/>
+<text x="796" y="301" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">titulo</tspan><tspan fill="#475569"> : CharField(150)</tspan></text>
+<circle cx="787" cy="317.5" r="2.3" fill="#94a3b8"/>
+<text x="796" y="322" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">descricao</tspan><tspan fill="#475569"> : TextField [blank]</tspan></text>
+<circle cx="787" cy="338.5" r="2.3" fill="#94a3b8"/>
+<text x="796" y="343" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">tipo</tspan><tspan fill="#475569"> : CharField(20) [4 choices]</tspan></text>
+<circle cx="787" cy="359.5" r="2.3" fill="#94a3b8"/>
+<text x="796" y="364" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">inicio</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<circle cx="787" cy="380.5" r="2.3" fill="#94a3b8"/>
+<text x="796" y="385" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">fim</tspan><tspan fill="#475569"> : DateTimeField</tspan></text>
+<rect x="782" y="394" width="36" height="15" rx="3" fill="#ccfbf1" stroke="#14b8a6" stroke-width="0.8"/>
+<text x="800.0" y="405" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59" font-family="DejaVu Sans Mono, monospace">M2M</text>
+<text x="825" y="406" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">palestrantes</tspan><tspan fill="#475569"> : M2M(Palestrante) through</tspan></text>
+<line x1="770" y1="420" x2="1125" y2="420" stroke="#4338ca" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="782" y="437" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">tipo: palestra | minicurso | workshop | outro</text>
+<text x="782" y="456" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">+ clean(): fim &gt; inicio</text>
+<rect x="1213" y="252" width="344" height="158" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="1210" y="248" width="344" height="158" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<path d="M1218,248 H1546 Q1554,248 1554,256 V298 H1210 V256 Q1210,248 1218,248 Z" fill="#0f766e"/>
+<line x1="1210" y1="298" x2="1554" y2="298" stroke="#0f766e" stroke-width="1.4"/>
+<text x="1382.0" y="266" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e2e8f0" font-family="Inter, DejaVu Sans, sans-serif">«Intermediária N:N»</text>
+<text x="1382.0" y="286" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">AtividadePalestrante</text>
+<rect x="1222" y="307" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="1238.0" y="318" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="1261" y="319" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<rect x="1222" y="328" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="1238.0" y="339" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="1261" y="340" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">atividade</tspan><tspan fill="#475569"> : FK(Atividade) CASCADE</tspan></text>
+<rect x="1222" y="349" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="1238.0" y="360" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="1261" y="361" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">palestrante</tspan><tspan fill="#475569"> : FK(Palestrante) PROTECT</tspan></text>
+<line x1="1210" y1="375" x2="1554" y2="375" stroke="#0f766e" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1222" y="392" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">UK(atividade, palestrante)</text>
+<rect x="1641" y="204" width="314" height="230" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="1638" y="200" width="314" height="230" rx="8" fill="#ffffff" stroke="#4338ca" stroke-width="1.8"/>
+<path d="M1646,200 H1944 Q1952,200 1952,208 V238 H1638 V208 Q1638,200 1646,200 Z" fill="#3730a3"/>
+<line x1="1638" y1="238" x2="1952" y2="238" stroke="#4338ca" stroke-width="1.4"/>
+<text x="1795.0" y="225" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Palestrante</text>
+<rect x="1650" y="247" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="1666.0" y="258" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="1689" y="259" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<circle cx="1655" cy="275.5" r="2.3" fill="#94a3b8"/>
+<text x="1664" y="280" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">nome</tspan><tspan fill="#475569"> : CharField(150)</tspan></text>
+<rect x="1650" y="289" width="32" height="15" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.8"/>
+<text x="1666.0" y="300" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="DejaVu Sans Mono, monospace">UK</text>
+<text x="1689" y="301" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">email</tspan><tspan fill="#475569"> : EmailField(254)</tspan></text>
+<circle cx="1655" cy="317.5" r="2.3" fill="#94a3b8"/>
+<text x="1664" y="322" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">telefone</tspan><tspan fill="#475569"> : CharField(20) [blank]</tspan></text>
+<circle cx="1655" cy="338.5" r="2.3" fill="#94a3b8"/>
+<text x="1664" y="343" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">especialidade</tspan><tspan fill="#475569"> : CharField(120)</tspan></text>
+<circle cx="1655" cy="359.5" r="2.3" fill="#94a3b8"/>
+<text x="1664" y="364" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">instituicao</tspan><tspan fill="#475569"> : CharField(150) [blank]</tspan></text>
+<circle cx="1655" cy="380.5" r="2.3" fill="#94a3b8"/>
+<text x="1664" y="385" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">biografia</tspan><tspan fill="#475569"> : TextField [blank]</tspan></text>
+<line x1="1638" y1="399" x2="1952" y2="399" stroke="#4338ca" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1650" y="416" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">+ iniciais : str (property)</text>
+<rect x="928" y="592" width="360" height="158" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="925" y="588" width="360" height="158" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<path d="M933,588 H1277 Q1285,588 1285,596 V638 H925 V596 Q925,588 933,588 Z" fill="#0f766e"/>
+<line x1="925" y1="638" x2="1285" y2="638" stroke="#0f766e" stroke-width="1.4"/>
+<text x="1105.0" y="606" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e2e8f0" font-family="Inter, DejaVu Sans, sans-serif">«Intermediária N:N»</text>
+<text x="1105.0" y="626" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Patrocinio</text>
+<rect x="937" y="647" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="953.0" y="658" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="976" y="659" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<rect x="937" y="668" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="953.0" y="679" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="976" y="680" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">patrocinador</tspan><tspan fill="#475569"> : FK(Patrocinador) CASCADE</tspan></text>
+<rect x="937" y="689" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="953.0" y="700" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="976" y="701" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">evento</tspan><tspan fill="#475569"> : FK(eventos.Evento) CASCADE</tspan></text>
+<line x1="925" y1="715" x2="1285" y2="715" stroke="#0f766e" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="937" y="732" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">UK(patrocinador, evento)</text>
+<rect x="1548" y="562" width="360" height="209" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="1545" y="558" width="360" height="209" rx="8" fill="#ffffff" stroke="#4338ca" stroke-width="1.8"/>
+<path d="M1553,558 H1897 Q1905,558 1905,566 V596 H1545 V566 Q1545,558 1553,558 Z" fill="#3730a3"/>
+<line x1="1545" y1="596" x2="1905" y2="596" stroke="#4338ca" stroke-width="1.4"/>
+<text x="1725.0" y="583" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Patrocinador</text>
+<rect x="1557" y="605" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="1573.0" y="616" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="1596" y="617" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<circle cx="1562" cy="633.5" r="2.3" fill="#94a3b8"/>
+<text x="1571" y="638" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">nome</tspan><tspan fill="#475569"> : CharField(150)</tspan></text>
+<circle cx="1562" cy="654.5" r="2.3" fill="#94a3b8"/>
+<text x="1571" y="659" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">email</tspan><tspan fill="#475569"> : EmailField(254) [blank]</tspan></text>
+<circle cx="1562" cy="675.5" r="2.3" fill="#94a3b8"/>
+<text x="1571" y="680" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">telefone</tspan><tspan fill="#475569"> : CharField(20) [blank]</tspan></text>
+<circle cx="1562" cy="696.5" r="2.3" fill="#94a3b8"/>
+<text x="1571" y="701" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">site</tspan><tspan fill="#475569"> : URLField(200) [blank]</tspan></text>
+<circle cx="1562" cy="717.5" r="2.3" fill="#94a3b8"/>
+<text x="1571" y="722" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">descricao</tspan><tspan fill="#475569"> : TextField [blank]</tspan></text>
+<line x1="1545" y1="736" x2="1905" y2="736" stroke="#4338ca" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1557" y="753" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">ordering: [nome, id]</text>
+<rect x="928" y="916" width="382" height="198" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="925" y="912" width="382" height="198" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.8"/>
+<path d="M933,912 H1299 Q1307,912 1307,920 V962 H925 V920 Q925,912 933,912 Z" fill="#047857"/>
+<line x1="925" y1="962" x2="1307" y2="962" stroke="#047857" stroke-width="1.4"/>
+<text x="1116.0" y="930" text-anchor="middle" font-size="11.5" font-weight="600" fill="#e2e8f0" font-family="Inter, DejaVu Sans, sans-serif">«Inscrição»</text>
+<text x="1116.0" y="950" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Participante</text>
+<rect x="937" y="971" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="953.0" y="982" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="976" y="983" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<rect x="937" y="992" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="953.0" y="1003" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="976" y="1004" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">evento</tspan><tspan fill="#475569"> : FK(eventos.Evento) CASCADE</tspan></text>
+<rect x="937" y="1013" width="32" height="15" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.8"/>
+<text x="953.0" y="1024" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="976" y="1025" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">matricula</tspan><tspan fill="#475569"> : FK(Usuario) CASCADE</tspan></text>
+<circle cx="942" cy="1041.5" r="2.3" fill="#94a3b8"/>
+<text x="951" y="1046" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">status</tspan><tspan fill="#475569"> : CharField(20) [3 choices]</tspan></text>
+<line x1="925" y1="1060" x2="1307" y2="1060" stroke="#047857" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="937" y="1077" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">status: em_breve | confirmado | cancelado</text>
+<text x="937" y="1096" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">UK(matricula, evento) • clean(): vagas/status</text>
+<rect x="1548" y="899" width="382" height="209" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="1545" y="895" width="382" height="209" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.8"/>
+<path d="M1553,895 H1919 Q1927,895 1927,903 V933 H1545 V903 Q1545,895 1553,895 Z" fill="#047857"/>
+<line x1="1545" y1="933" x2="1927" y2="933" stroke="#047857" stroke-width="1.4"/>
+<text x="1736.0" y="920" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Usuario</text>
+<rect x="1557" y="942" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="1573.0" y="953" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="1596" y="954" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<rect x="1557" y="963" width="32" height="15" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.8"/>
+<text x="1573.0" y="974" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="DejaVu Sans Mono, monospace">UK</text>
+<text x="1596" y="975" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">cpf</tspan><tspan fill="#475569"> : CharField(255) [11 dígitos]</tspan></text>
+<rect x="1557" y="984" width="32" height="15" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.8"/>
+<text x="1573.0" y="995" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="DejaVu Sans Mono, monospace">UK</text>
+<text x="1596" y="996" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">matricula</tspan><tspan fill="#475569"> : CharField(16)</tspan></text>
+<rect x="1557" y="1005" width="32" height="15" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.8"/>
+<text x="1573.0" y="1016" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="DejaVu Sans Mono, monospace">UK</text>
+<text x="1596" y="1017" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">email</tspan><tspan fill="#475569"> : EmailField(140)</tspan></text>
+<circle cx="1562" cy="1033.5" r="2.3" fill="#94a3b8"/>
+<text x="1571" y="1038" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">senha</tspan><tspan fill="#475569"> : CharField(256) [hash seguro]</tspan></text>
+<circle cx="1562" cy="1054.5" r="2.3" fill="#94a3b8"/>
+<text x="1571" y="1059" font-size="11.8" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">nome</tspan><tspan fill="#475569"> : CharField(100)</tspan></text>
+<line x1="1545" y1="1073" x2="1927" y2="1073" stroke="#047857" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1557" y="1090" font-size="10.8" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">+ clean() / save(): normaliza CPF/email + hash</text>
+<line x1="200" y1="377" x2="200" y2="515" stroke="#1e40af" stroke-width="2" marker-end="url(#arrow-dark)"/>
+<rect x="168.0" y="385.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="178.0" y="398.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="155.0" y="487.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="172.0" y="500.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="123.1" y="435.5" width="153.8" height="21" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/><text x="200.0" y="450.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a" font-family="Inter, DejaVu Sans, sans-serif">categoria (PROTECT)</text>
+<line x1="468" y1="419" x2="468" y2="515" stroke="#1e40af" stroke-width="2" marker-end="url(#arrow-dark)"/>
+<rect x="480.0" y="427.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="490.0" y="440.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="479.0" y="487.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="496.0" y="500.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="405.2" y="462.5" width="125.6" height="21" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/><text x="468.0" y="477.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a" font-family="Inter, DejaVu Sans, sans-serif">local (PROTECT)</text>
+<polyline points="580,570 692,570 692,330 770,330" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-cross)"/>
+<rect x="590.0" y="544.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="600.0" y="557.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="729.0" y="304.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="746.0" y="317.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="625.7" y="437.5" width="132.6" height="21" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/><text x="692.0" y="452.0" text-anchor="middle" font-size="11" font-weight="600" fill="#115e59" font-family="Inter, DejaVu Sans, sans-serif">evento (PROTECT)</text>
+<line x1="580" y1="668" x2="925" y2="668" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-cross)"/>
+<rect x="590.0" y="642.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="600.0" y="655.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="882.0" y="642.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="899.0" y="655.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="633.4" y="679.5" width="217.1" height="21" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/><text x="742.0" y="694.0" text-anchor="middle" font-size="11" font-weight="600" fill="#115e59" font-family="Inter, DejaVu Sans, sans-serif">evento (CASCADE) • cross-app</text>
+<polyline points="580,790 692,790 692,1010 925,1010" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-cross)"/>
+<rect x="590.0" y="798.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="600.0" y="811.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="882.0" y="984.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="899.0" y="997.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="699.4" y="1021.5" width="217.1" height="21" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/><text x="808.0" y="1036.0" text-anchor="middle" font-size="11" font-weight="600" fill="#115e59" font-family="Inter, DejaVu Sans, sans-serif">evento (CASCADE) • cross-app</text>
+<line x1="1125" y1="325" x2="1210" y2="325" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-dark)"/>
+<rect x="1133.0" y="299.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1143.0" y="312.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="1171.0" y="299.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1188.0" y="312.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="1134.0" y="336.5" width="67.0" height="21" rx="4" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1"/><text x="1167.5" y="351.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3730a3" font-family="Inter, DejaVu Sans, sans-serif">CASCADE</text>
+<line x1="1638" y1="325" x2="1554" y2="325" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-dark)"/>
+<rect x="1610.0" y="299.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1620.0" y="312.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="1559.0" y="299.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1576.0" y="312.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="1562.5" y="336.5" width="67.0" height="21" rx="4" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1"/><text x="1596.0" y="351.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3730a3" font-family="Inter, DejaVu Sans, sans-serif">PROTECT</text>
+<polyline points="947.5,200 947.5,165 1795.0,165 1795.0,200" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="904.5" y="174.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="921.5" y="187.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="1804.0" y="174.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1821.0" y="187.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="1122.0" y="154.5" width="498.4" height="21" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/><text x="1371.2" y="169.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#115e59" font-family="Inter, DejaVu Sans, sans-serif">N:N — palestrantes (ManyToManyField through AtividadePalestrante)</text>
+<line x1="1545" y1="668" x2="1285" y2="668" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-dark)"/>
+<rect x="1515.0" y="642.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1525.0" y="655.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="1292.0" y="642.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1309.0" y="655.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="1327.6" y="679.5" width="174.9" height="21" rx="4" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1"/><text x="1415.0" y="694.0" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3" font-family="Inter, DejaVu Sans, sans-serif">patrocinador (CASCADE)</text>
+<rect x="845.1" y="759.5" width="519.8" height="21" rx="4" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/><text x="1105.0" y="774.0" text-anchor="middle" font-size="11" font-weight="600" fill="#115e59" font-family="Inter, DejaVu Sans, sans-serif">Relação N:N entre Evento e Patrocinador (tabela associativa Patrocinio)</text>
+<line x1="1545" y1="1010" x2="1307" y2="1010" stroke="#047857" stroke-width="2" marker-end="url(#arrow-dark)"/>
+<rect x="1515.0" y="984.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1525.0" y="997.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="1314.0" y="984.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1331.0" y="997.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="1349.1" y="1021.5" width="153.8" height="21" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/><text x="1426.0" y="1036.0" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46" font-family="Inter, DejaVu Sans, sans-serif">matricula (CASCADE)</text>
+<rect x="28" y="1216" width="1944" height="102" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="50" y="1244" font-size="13.5" font-weight="700" fill="#0f172a" font-family="Inter, DejaVu Sans, sans-serif">Legenda &amp; Convenções ORM Django</text>
+<rect x="50" y="1256" width="34" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+<text x="67.0" y="1269" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="92" y="1269" font-size="12" fill="#334155" font-family="Inter, DejaVu Sans, sans-serif">Chave Primária (AutoField)</text>
+<rect x="306.6" y="1256" width="34" height="18" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.9"/>
+<text x="323.6" y="1269" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af" font-family="DejaVu Sans Mono, monospace">FK</text>
+<text x="348.6" y="1269" font-size="12" fill="#334155" font-family="Inter, DejaVu Sans, sans-serif">Chave Estrangeira (ForeignKey)</text>
+<rect x="591.6" y="1256" width="34" height="18" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.9"/>
+<text x="608.6" y="1269" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6" font-family="DejaVu Sans Mono, monospace">UK</text>
+<text x="633.6" y="1269" font-size="12" fill="#334155" font-family="Inter, DejaVu Sans, sans-serif">Restrição Única (unique / UniqueConstraint)</text>
+<rect x="968.9000000000001" y="1256" width="38" height="18" rx="3" fill="#ccfbf1" stroke="#14b8a6" stroke-width="0.9"/>
+<text x="987.9000000000001" y="1269" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59" font-family="DejaVu Sans Mono, monospace">M2M</text>
+<text x="1014.9000000000001" y="1269" font-size="12" fill="#334155" font-family="Inter, DejaVu Sans, sans-serif">Relação N:N (ManyToManyField + tabela intermediária)</text>
+<line x1="50" y1="1296" x2="105" y2="1296" stroke="#1e40af" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+<text x="115" y="1300" font-size="12" fill="#334155" font-family="Inter, DejaVu Sans, sans-serif">Relação 1:N intra-app (seta aponta para a entidade que contém a FK)</text>
+<line x1="595" y1="1296" x2="650" y2="1296" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-cross)"/>
+<text x="660" y="1300" font-size="12" fill="#334155" font-family="Inter, DejaVu Sans, sans-serif">Relação 1:N / N:N cross-app (para eventos.Evento)</text>
+<line x1="1045" y1="1296" x2="1100" y2="1296" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="1110" y="1300" font-size="12" fill="#334155" font-family="Inter, DejaVu Sans, sans-serif">Associação lógica N:N (through)</text>
+<text x="1375" y="1300" font-size="12" font-weight="600" fill="#475569" font-family="Inter, DejaVu Sans, sans-serif">Integridade: PROTECT = impede exclusão c/ vínculo  |  CASCADE = remove vínculos</text>
+</svg>
