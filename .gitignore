@@ -1,0 +1,56 @@
+# ==============================================================================
+# Python
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.egg-info/
+*.egg
+.Python
+
+# ==============================================================================
+# Ambientes virtuais
+# ==============================================================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================================================================
+# Variáveis de ambiente (preservar .env.example)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+
+# ==============================================================================
+# Django, logs, bancos SQLite locais e relatórios de teste/cobertura
+# ==============================================================================
+*.log
+local_settings.py
+staticfiles/
+*.sqlite3
+*.sqlite3-journal
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+.hypothesis/
+.cache/
+
+# ==============================================================================
+# Editores, Node (caso o kit UI seja inspecionado localmente) e sistema operacional
+# ==============================================================================
+node_modules/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
