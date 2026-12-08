@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Início - Gestão de Eventos{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-3xl font-bold mb-2">Sistema de Gestão de Eventos</h1>
+  <p class="text-muted">Selecione um dos módulos abaixo para gerenciar eventos, programação e participantes.</p>
+</div>
+
+<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+  <div class="card border border-subtle">
+    <div class="card-body flex flex-col justify-between gap-4">
+      <div>
+        <span class="badge badge-subtle-primary mb-2">Módulo</span>
+        <h2 class="card-title text-xl font-semibold mb-2">Eventos</h2>
+        <p class="text-sm text-muted">Cadastro, edição, locais, categorias e gerenciamento completo de eventos.</p>
+      </div>
+      <a href="{% url 'eventos:lista_eventos' %}" class="btn btn-primary w-full">Acessar Eventos</a>
+    </div>
+  </div>
+
+  <div class="card border border-subtle">
+    <div class="card-body flex flex-col justify-between gap-4">
+      <div>
+        <span class="badge badge-subtle-info mb-2">Módulo</span>
+        <h2 class="card-title text-xl font-semibold mb-2">Programação &amp; Palestrantes</h2>
+        <p class="text-sm text-muted">Gestão de atividades, palestrantes, patrocinadores e patrocínios dos eventos.</p>
+      </div>
+      <a href="{% url 'programacao:index' %}" class="btn btn-primary w-full">Acessar Programação</a>
+    </div>
+  </div>
+
+  <div class="card border border-subtle">
+    <div class="card-body flex flex-col justify-between gap-4">
+      <div>
+        <span class="badge badge-subtle-success mb-2">Módulo</span>
+        <h2 class="card-title text-xl font-semibold mb-2">Participantes</h2>
+        <p class="text-sm text-muted">Cadastro de usuários participantes, inscrições em eventos, consulta com filtros e cancelamento de inscrições.</p>
+      </div>
+      <a href="{% if user.is_authenticated and not perms.participante.add_participante and perms.participante.view_participante %}{% url 'participante:listar_inscricoes' %}{% else %}{% url 'participante:cadastrar_participante' %}{% endif %}" class="btn btn-primary w-full">Acessar Participantes</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
