@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'eventos',
     'palestrante',
     'participante',
+    'core.apps.CoreConfig',
 ]
 
 MIDDLEWARE = [
@@ -82,6 +83,12 @@ DATABASES = {
         },
     }
 }
+
+if os.environ.get('DJANGO_USE_SQLITE') == '1':
+    DATABASES['default'] = {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {

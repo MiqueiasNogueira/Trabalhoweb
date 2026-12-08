@@ -33,14 +33,22 @@
         </a>
 
         <div class="flex flex-wrap items-center gap-2">
-          <a href="{% url 'eventos:lista_eventos' %}" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-default hover:bg-muted">Eventos</a>
-          <a href="{% url 'programacao:index' %}" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-default hover:bg-muted">Programação &amp; Palestrantes</a>
-          <a href="{% if user.is_authenticated and not perms.participante.add_participante and perms.participante.view_participante %}{% url 'participante:listar_inscricoes' %}{% else %}{% url 'participante:cadastrar_participante' %}{% endif %}" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-default hover:bg-muted">Participantes</a>
-          {% if user.is_staff %}
-            <a href="{% url 'admin:index' %}" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-muted">Admin</a>
-          {% endif %}
+          {% if user.is_authenticated %}
+            {% if user.is_superuser or perms.eventos.view_evento %}
+              <a href="{% url 'eventos:lista_eventos' %}" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-default hover:bg-muted">Eventos</a>
+            {% endif %}
+            {% if user.is_superuser or perms.palestrante.view_atividade or perms.palestrante.view_palestrante or perms.palestrante.view_patrocinador %}
+              <a href="{% url 'programacao:index' %}" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-default hover:bg-muted">Programação &amp; Palestrantes</a>
+            {% endif %}
+            {% if user.is_superuser or perms.participante.add_participante or perms.participante.view_participante %}
+              <a href="{% if not perms.participante.add_participante and perms.participante.view_participante %}{% url 'participante:listar_inscricoes' %}{% else %}{% url 'participante:cadastrar_participante' %}{% endif %}" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-default hover:bg-muted">Participantes</a>
+            {% endif %}
+            {% if user.is_staff %}
+              <a href="{% url 'admin:index' %}" class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-muted">Admin</a>
+            {% endif %}
 
-          <span class="mx-1 hidden h-6 border-l border-subtle sm:inline-block"></span>
+            <span class="mx-1 hidden h-6 border-l border-subtle sm:inline-block"></span>
+          {% endif %}
 
           <button
             type="button"
@@ -64,7 +72,8 @@
               <button type="submit" class="btn btn-subtle-danger btn-sm">Sair</button>
             </form>
           {% else %}
-            <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Entrar</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-neutral btn-sm">Entrar</a>
+            <a href="{% url 'cadastro' %}" class="btn btn-primary btn-sm">Criar conta</a>
           {% endif %}
         </div>
       </div>

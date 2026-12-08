@@ -32,15 +32,17 @@ O sistema é dividido em três aplicativos Django integrados ao banco de dados M
    - **Inscrição em Evento (`/participante/`):** cadastro de inscrições vinculando um `Usuario` a um `Evento` com status (`Em breve`, `Confirmado`, `Cancelado`), validação contra duplicidade (`UniqueConstraint`), controle de limite de vagas disponíveis e bloqueio de inscrições em eventos cancelados ou encerrados; inclui formulário auxiliar de cadastro de `Usuario` (com validação de CPF, matrícula e e-mail únicos e hash seguro de senha) condicionado à permissão `participante.add_usuario`.
    - **Eventos Inscritos (`/participante/inscricoes/`):** listagem das inscrições registradas com filtros por evento, matrícula/nome e status, e cancelamento/saída do evento exclusivamente via `POST` (`participante.delete_participante`).
 
-4. **Autenticação e Administração (`/accounts/login/` e `/admin/`)**
+4. **Autenticação, Auto-Cadastro, Perfis e Administração (`/accounts/cadastro/`, `/accounts/login/` e `/admin/`)**
    - Login, logout (`POST`) e gerenciamento de sessão nativos com `django.contrib.auth`.
+   - **Auto-cadastro com perfis de acesso (`/accounts/cadastro/`):** criação de conta escolhendo o perfil (**Participante**, **Palestrante** ou **Gerente**), com atribuição automática ao grupo `django.contrib.auth.models.Group` correspondente (sincronizado automaticamente via sinal `post_migrate` em `core/roles.py`) e criação automática do registro associado em `participante.Usuario` ou `palestrante.Palestrante`.
+   - **Interface adaptada por permissão:** a página inicial (`home.html`) e a barra de navegação (`base.html`) exibem apenas os módulos permitidos ao perfil autenticado, com página personalizada `403.html` para acesso negado.
    - Painel administrativo Django (`/admin/`, exibido na navegação apenas para usuários `is_staff`) com todos os 10 models registrados e proteção de hash seguro para senhas de `UsuarioAdmin`.
 
 ---
 
 ## Diagrama de Classes
 
-O diagrama de classes UML fiel aos 10 models implementados (atributos, tipos, PKs, FKs, chaves únicas, multiplicidades, tabelas intermediárias e relações entre aplicações) está disponível em:
+O diagrama de classes UML fiel aos 10 models próprios implementados e à camada de autenticação/perfis (`django.contrib.auth`: `User` e `Group`), com atributos, tipos, PKs, FKs, chaves únicas, multiplicidades, tabelas intermediárias e relações entre aplicações, está disponível em:
 
 - **Imagem principal (PNG):** [docs/diagrama_classes.png](docs/diagrama_classes.png)
 - **Versão vetorial (SVG):** [docs/diagrama_classes.svg](docs/diagrama_classes.svg)
@@ -52,7 +54,7 @@ O diagrama de classes UML fiel aos 10 models implementados (atributos, tipos, PK
 ## Tecnologias Utilizadas
 
 - **Linguagem:** Python 3.12+ (`Django==6.1.4` exige `Python >= 3.12`; container oficial em `python:3.13-slim`)
-- **Framework Web:** Django `6.1.4` (exclusivamente Function-Based Views nas 35 views próprias do projeto)
+- **Framework Web:** Django `6.1.4` (exclusivamente Function-Based Views nas 36 views próprias do projeto — zero CBVs)
 - **Banco de Dados:** MySQL `8.4` (driver `mysqlclient>=2.2.7`)
 - **Framework CSS/JS:** Hummingbird UI (`@hummingbirdui/hummingbird` `1.4.1`) + Tailwind CSS (`4.3.3`) a partir do bundle em `templates/hummingbird-ui-kit-v1.0.0/hummingbird-ui-kit/dist/` + folha complementar `web2/static/css/complemento.css`
 - **Fuso horário / Localização:** `tzdata>=2025.2` (`LANGUAGE_CODE = 'pt-br'`, `TIME_ZONE = 'America/Sao_Paulo'`)
@@ -82,9 +84,9 @@ O diagrama de classes UML fiel aos 10 models implementados (atributos, tipos, PK
 │   └── hummingbird-ui-kit-v1.0.0/hummingbird-ui-kit/dist/   # Assets estáticos (CSS/JS/favicon)
 └── web2/
     ├── manage.py
-    ├── core/                         # Configurações globais (settings.py, urls.py, wsgi.py, asgi.py)
+    ├── core/                         # Configurações globais, perfis (roles.py), cadastro (views.py/forms.py) e testes
     ├── static/css/complemento.css    # Classes utilitárias e badges complementares do projeto
-    ├── templates/                    # base.html, home.html, registration/login.html
+    ├── templates/                    # base.html, home.html, 403.html, registration/login.html e cadastro.html
     ├── eventos/                      # App de Eventos, Categorias e Locais
     ├── palestrante/                  # App de Programação (Atividades, Palestrantes, Patrocinadores)
     └── participante/                 # App de Participantes e Inscrições
@@ -218,13 +220,17 @@ Esta é a forma mais direta e validada para avaliação: provisiona automaticame
 
 ---
 
-## Acesso às Páginas Principais
+## Acesso às Páginas Principais e Credenciais de Teste
 
-Não existem usuários pré-cadastrados no banco inicial. Crie o primeiro superusuário via `createsuperuser`.
+Não existem usuários pré-cadastrados no banco inicial. Você pode testar o sistema de duas formas:
+
+1. **Auto-cadastro rápido pelo navegador:** acesse `/accounts/cadastro/` e crie contas com os perfis **Participante**, **Palestrante** ou **Gerente** (os grupos e permissões já são criados automaticamente após `migrate`).
+2. **Superusuário administrativo:** crie via `createsuperuser` para acesso irrestrito a todos os módulos e ao painel `/admin/`.
 
 | Página | URL (Docker — porta 8001) | URL (venv local — porta 8000) | Acesso |
 | :--- | :--- | :--- | :--- |
-| Página inicial | `http://localhost:8001/` | `http://127.0.0.1:8000/` | Público |
+| Página inicial | `http://localhost:8001/` | `http://127.0.0.1:8000/` | Público (módulos filtrados por perfil) |
+| Criar Conta (Auto-cadastro) | `http://localhost:8001/accounts/cadastro/` | `http://127.0.0.1:8000/accounts/cadastro/` | Público (`Participante`, `Palestrante`, `Gerente`) |
 | Login | `http://localhost:8001/accounts/login/` | `http://127.0.0.1:8000/accounts/login/` | Público |
 | Logout (`POST` via botão **Sair**) | `http://localhost:8001/accounts/logout/` | `http://127.0.0.1:8000/accounts/logout/` | Autenticado |
 | Painel Administrativo | `http://localhost:8001/admin/` | `http://127.0.0.1:8000/admin/` | `is_staff` / Superuser |
@@ -260,7 +266,7 @@ docker compose exec app-main python manage.py makemigrations --check --dry-run
 # Status das migrations aplicadas
 docker compose exec app-main python manage.py showmigrations
 
-# Execução completa dos testes automatizados (81 testes)
+# Execução completa dos testes automatizados (92 testes)
 docker compose exec app-main python manage.py test -v 2
 ```
 

@@ -5,41 +5,77 @@
 {% block content %}
 <div class="mb-8">
   <h1 class="text-3xl font-bold mb-2">Sistema de Gestão de Eventos</h1>
-  <p class="text-muted">Selecione um dos módulos abaixo para gerenciar eventos, programação e participantes.</p>
+  {% if user.is_authenticated %}
+    <p class="text-muted">Selecione um dos módulos disponíveis para o seu perfil abaixo.</p>
+  {% else %}
+    <p class="text-muted">Entre com sua conta ou crie um novo cadastro para acessar os módulos do sistema.</p>
+  {% endif %}
 </div>
 
-<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-  <div class="card border border-subtle">
-    <div class="card-body flex flex-col justify-between gap-4">
-      <div>
-        <span class="badge badge-subtle-primary mb-2">Módulo</span>
-        <h2 class="card-title text-xl font-semibold mb-2">Eventos</h2>
-        <p class="text-sm text-muted">Cadastro, edição, locais, categorias e gerenciamento completo de eventos.</p>
+{% if not user.is_authenticated %}
+  <div class="mx-auto max-w-xl">
+    <div class="card border border-subtle">
+      <div class="card-body flex flex-col gap-4 p-6">
+        <div>
+          <span class="badge badge-subtle-primary mb-2">Acesso ao Sistema</span>
+          <h2 class="card-title text-xl font-semibold mb-2">Bem-vindo(a)!</h2>
+          <p class="text-sm text-muted mb-0">
+            Faça login com uma conta existente ou crie uma nova conta como Participante, Palestrante ou Gerente.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="{% url 'login' %}" class="btn btn-outline-neutral">Entrar</a>
+          <a href="{% url 'cadastro' %}" class="btn btn-primary">Criar conta</a>
+        </div>
       </div>
-      <a href="{% url 'eventos:lista_eventos' %}" class="btn btn-primary w-full">Acessar Eventos</a>
     </div>
   </div>
+{% else %}
+  {% if user.is_superuser or perms.eventos.view_evento or perms.palestrante.view_atividade or perms.palestrante.view_palestrante or perms.palestrante.view_patrocinador or perms.participante.add_participante or perms.participante.view_participante %}
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {% if user.is_superuser or perms.eventos.view_evento %}
+        <div class="card border border-subtle">
+          <div class="card-body flex flex-col justify-between gap-4">
+            <div>
+              <span class="badge badge-subtle-primary mb-2">Módulo</span>
+              <h2 class="card-title text-xl font-semibold mb-2">Eventos</h2>
+              <p class="text-sm text-muted">Cadastro, edição, locais, categorias e gerenciamento completo de eventos.</p>
+            </div>
+            <a href="{% url 'eventos:lista_eventos' %}" class="btn btn-primary w-full">Acessar Eventos</a>
+          </div>
+        </div>
+      {% endif %}
 
-  <div class="card border border-subtle">
-    <div class="card-body flex flex-col justify-between gap-4">
-      <div>
-        <span class="badge badge-subtle-info mb-2">Módulo</span>
-        <h2 class="card-title text-xl font-semibold mb-2">Programação &amp; Palestrantes</h2>
-        <p class="text-sm text-muted">Gestão de atividades, palestrantes, patrocinadores e patrocínios dos eventos.</p>
-      </div>
-      <a href="{% url 'programacao:index' %}" class="btn btn-primary w-full">Acessar Programação</a>
-    </div>
-  </div>
+      {% if user.is_superuser or perms.palestrante.view_atividade or perms.palestrante.view_palestrante or perms.palestrante.view_patrocinador %}
+        <div class="card border border-subtle">
+          <div class="card-body flex flex-col justify-between gap-4">
+            <div>
+              <span class="badge badge-subtle-info mb-2">Módulo</span>
+              <h2 class="card-title text-xl font-semibold mb-2">Programação &amp; Palestrantes</h2>
+              <p class="text-sm text-muted">Gestão de atividades, palestrantes, patrocinadores e patrocínios dos eventos.</p>
+            </div>
+            <a href="{% url 'programacao:index' %}" class="btn btn-primary w-full">Acessar Programação</a>
+          </div>
+        </div>
+      {% endif %}
 
-  <div class="card border border-subtle">
-    <div class="card-body flex flex-col justify-between gap-4">
-      <div>
-        <span class="badge badge-subtle-success mb-2">Módulo</span>
-        <h2 class="card-title text-xl font-semibold mb-2">Participantes</h2>
-        <p class="text-sm text-muted">Cadastro de usuários participantes, inscrições em eventos, consulta com filtros e cancelamento de inscrições.</p>
-      </div>
-      <a href="{% if user.is_authenticated and not perms.participante.add_participante and perms.participante.view_participante %}{% url 'participante:listar_inscricoes' %}{% else %}{% url 'participante:cadastrar_participante' %}{% endif %}" class="btn btn-primary w-full">Acessar Participantes</a>
+      {% if user.is_superuser or perms.participante.add_participante or perms.participante.view_participante %}
+        <div class="card border border-subtle">
+          <div class="card-body flex flex-col justify-between gap-4">
+            <div>
+              <span class="badge badge-subtle-success mb-2">Módulo</span>
+              <h2 class="card-title text-xl font-semibold mb-2">Participantes</h2>
+              <p class="text-sm text-muted">Cadastro de usuários participantes, inscrições em eventos, consulta com filtros e cancelamento de inscrições.</p>
+            </div>
+            <a href="{% if not perms.participante.add_participante and perms.participante.view_participante %}{% url 'participante:listar_inscricoes' %}{% else %}{% url 'participante:cadastrar_participante' %}{% endif %}" class="btn btn-primary w-full">Acessar Participantes</a>
+          </div>
+        </div>
+      {% endif %}
     </div>
-  </div>
-</div>
+  {% else %}
+    <div class="alert alert-subtle-warning" role="alert">
+      Sua conta ainda não possui permissões de acesso a módulos. Entre em contato com um administrador.
+    </div>
+  {% endif %}
+{% endif %}
 {% endblock %}

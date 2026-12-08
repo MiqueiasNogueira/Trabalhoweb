@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
+from django.core.exceptions import PermissionDenied
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
@@ -17,7 +18,7 @@ def index(request):
         return redirect('programacao:lista_palestrantes')
     if request.user.has_perm('palestrante.view_patrocinador'):
         return redirect('programacao:lista_patrocinadores')
-    return redirect('programacao:lista_atividades')
+    raise PermissionDenied
 
 
 # ---------------------------------------------------------------------------

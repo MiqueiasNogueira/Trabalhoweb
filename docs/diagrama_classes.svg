@@ -10,16 +10,19 @@
 <rect width="2000" height="1340" fill="#f8fafc"/>
 <rect x="28" y="18" width="1944" height="74" rx="10" fill="#0f172a"/>
 <text x="54" y="50" font-size="23" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">Diagrama de Classes UML — Sistema de Gestão de Eventos (Django / LPW I)</text>
-<text x="54" y="75" font-size="13.5" fill="#cbd5e1" font-family="Inter, DejaVu Sans, sans-serif">10 Models em 3 Aplicações Django (eventos, palestrante, participante)  •  Relacionamentos 1:N, N:N, Tabelas Intermediárias e Restrições de Integridade</text>
-<rect x="28" y="112" width="614" height="1080" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
-<rect x="28" y="112" width="335" height="32" rx="8" fill="#1d4ed8"/>
-<text x="44" y="133" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» app: eventos (Miqueias)</text>
+<text x="54" y="75" font-size="13.5" fill="#cbd5e1" font-family="Inter, DejaVu Sans, sans-serif">10 Models Próprios em 3 Apps (eventos, palestrante, participante) + django.contrib.auth (User, Group)  •  Relacionamentos 1:N, N:N e Restrições</text>
+<rect x="28" y="112" width="614" height="756" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+<rect x="28" y="112" width="445" height="32" rx="8" fill="#1d4ed8"/>
+<text x="44" y="133" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» app: eventos (Miqueias Nogueira Santos)</text>
 <rect x="742" y="112" width="1230" height="695" rx="12" fill="#eef2ff" stroke="#a5b4fc" stroke-width="2"/>
 <rect x="742" y="112" width="490" height="32" rx="8" fill="#4338ca"/>
 <text x="758" y="133" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» app: palestrante / Programação (Ana Rode)</text>
 <rect x="742" y="838" width="1230" height="354" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
-<rect x="742" y="838" width="355" height="32" rx="8" fill="#047857"/>
-<text x="758" y="859" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» app: participante (Heitor)</text>
+<rect x="742" y="838" width="450" height="32" rx="8" fill="#047857"/>
+<text x="758" y="859" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» app: participante (Heitor Fernandes Silva)</text>
+<rect x="28" y="888" width="614" height="304" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+<rect x="28" y="888" width="520" height="32" rx="8" fill="#b45309"/>
+<text x="44" y="909" font-size="13.5" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">«package» core / django.contrib.auth (Autenticação &amp; Perfis)</text>
 <rect x="49" y="172" width="256" height="209" rx="8" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="46" y="168" width="256" height="209" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="1.8"/>
 <path d="M54,168 H294 Q302,168 302,176 V206 H46 V176 Q46,168 54,168 Z" fill="#1e40af"/>
@@ -286,6 +289,52 @@
 <rect x="1515.0" y="984.0" width="20" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1525.0" y="997.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" font-family="DejaVu Sans Mono, monospace">1</text>
 <rect x="1314.0" y="984.0" width="34" height="18" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#cbd5e1" stroke-width="0.9"/><text x="1331.0" y="997.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" font-family="DejaVu Sans Mono, monospace">0..*</text>
 <rect x="1349.1" y="1021.5" width="153.8" height="21" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/><text x="1426.0" y="1036.0" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46" font-family="Inter, DejaVu Sans, sans-serif">matricula (CASCADE)</text>
+<rect x="49" y="940" width="256" height="196" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="46" y="936" width="256" height="196" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<path d="M54,936 H294 Q302,936 302,944 V974 H46 V944 Q46,936 54,936 Z" fill="#92400e"/>
+<line x1="46" y1="974" x2="302" y2="974" stroke="#b45309" stroke-width="1.4"/>
+<text x="174.0" y="961" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">auth.User</text>
+<rect x="58" y="983" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="74.0" y="994" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="97" y="995" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<rect x="58" y="1004" width="32" height="15" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.8"/>
+<text x="74.0" y="1015" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="DejaVu Sans Mono, monospace">UK</text>
+<text x="97" y="1016" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">username</tspan><tspan fill="#475569"> : CharField(150)</tspan></text>
+<circle cx="63" cy="1032.5" r="2.3" fill="#94a3b8"/>
+<text x="72" y="1037" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">email</tspan><tspan fill="#475569"> : EmailField</tspan></text>
+<circle cx="63" cy="1053.5" r="2.3" fill="#94a3b8"/>
+<text x="72" y="1058" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">password</tspan><tspan fill="#475569"> : CharField(128)</tspan></text>
+<circle cx="63" cy="1074.5" r="2.3" fill="#94a3b8"/>
+<text x="72" y="1079" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">is_staff / is_superuser</tspan></text>
+<rect x="58" y="1089" width="36" height="15" rx="3" fill="#ccfbf1" stroke="#14b8a6" stroke-width="0.8"/>
+<text x="76.0" y="1100" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59" font-family="DejaVu Sans Mono, monospace">M2M</text>
+<text x="101" y="1101" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">groups</tspan><tspan fill="#475569"> : M2M(Group)</tspan></text>
+<line x1="46" y1="1112" x2="302" y2="1112" stroke="#b45309" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="58" y="1126" font-size="10.2" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">/accounts/cadastro/ &amp; login</text>
+<rect x="373" y="940" width="254" height="196" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="370" y="936" width="254" height="196" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+<path d="M378,936 H616 Q624,936 624,944 V974 H370 V944 Q370,936 378,936 Z" fill="#92400e"/>
+<line x1="370" y1="974" x2="624" y2="974" stroke="#b45309" stroke-width="1.4"/>
+<text x="497.0" y="961" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="Inter, DejaVu Sans, sans-serif">auth.Group</text>
+<rect x="382" y="983" width="32" height="15" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.8"/>
+<text x="398.0" y="994" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">PK</text>
+<text x="421" y="995" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">id</tspan><tspan fill="#475569"> : AutoField</tspan></text>
+<rect x="382" y="1004" width="32" height="15" rx="3" fill="#ede9fe" stroke="#8b5cf6" stroke-width="0.8"/>
+<text x="398.0" y="1015" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="DejaVu Sans Mono, monospace">UK</text>
+<text x="421" y="1016" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">name</tspan><tspan fill="#475569"> : CharField(150)</tspan></text>
+<rect x="382" y="1025" width="36" height="15" rx="3" fill="#ccfbf1" stroke="#14b8a6" stroke-width="0.8"/>
+<text x="400.0" y="1036" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59" font-family="DejaVu Sans Mono, monospace">M2M</text>
+<text x="425" y="1037" font-size="11.5" font-family="DejaVu Sans Mono, monospace"><tspan font-weight="700" fill="#0f172a">permissions</tspan><tspan fill="#475569"> : M2M</tspan></text>
+<line x1="370" y1="1056" x2="624" y2="1056" stroke="#b45309" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="382" y="1074" font-size="10.4" font-weight="600" fill="#92400e" font-family="DejaVu Sans Mono, monospace">Perfis (core/roles.py):</text>
+<text x="382" y="1091" font-size="10.2" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">• participante (inscrições)</text>
+<text x="382" y="1107" font-size="10.2" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">• palestrante (programação)</text>
+<text x="382" y="1123" font-size="10.2" font-style="italic" fill="#334155" font-family="DejaVu Sans Mono, monospace">• gerente (todos os 3 apps)</text>
+<line x1="302" y1="1034" x2="370" y2="1034" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3"/>
+<rect x="307.0" y="1008.0" width="28" height="16" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/><text x="321.0" y="1020.0" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="339.0" y="1008.0" width="28" height="16" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/><text x="353.0" y="1020.0" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e" font-family="DejaVu Sans Mono, monospace">0..*</text>
+<rect x="46" y="1148" width="578" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="335" y="1166" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f" font-family="Inter, DejaVu Sans, sans-serif">Auto-cadastro sincroniza grupos via post_migrate e cria registro em Usuario ou Palestrante</text>
 <rect x="28" y="1216" width="1944" height="102" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <text x="50" y="1244" font-size="13.5" font-weight="700" fill="#0f172a" font-family="Inter, DejaVu Sans, sans-serif">Legenda &amp; Convenções ORM Django</text>
 <rect x="50" y="1256" width="34" height="18" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>

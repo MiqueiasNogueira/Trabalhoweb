@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Criar conta - Gestão de Eventos{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-md py-8">
+    <div class="card border border-subtle">
+      <div class="card-body p-6">
+        <h1 class="text-2xl font-bold mb-2">Criar conta</h1>
+        <p class="text-sm text-muted mb-6">
+          Preencha os dados básicos e escolha o tipo de conta para acessar o sistema.
+        </p>
+
+        {% if form.errors %}
+          <div class="alert alert-subtle-danger mb-4" role="alert">
+            <ul class="mb-0 list-disc ps-4 text-sm">
+              {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                {% endfor %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'cadastro' %}" class="flex flex-col gap-4" novalidate>
+          {% csrf_token %}
+
+          <div>
+            <label for="{{ form.username.id_for_label }}" class="form-label font-medium">
+              {{ form.username.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.username }}
+            {% if form.username.errors %}
+              <div class="text-danger text-xs mt-1">
+                {% for error in form.username.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="{{ form.email.id_for_label }}" class="form-label font-medium">
+              {{ form.email.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.email }}
+            {% if form.email.errors %}
+              <div class="text-danger text-xs mt-1">
+                {% for error in form.email.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="{{ form.tipo_conta.id_for_label }}" class="form-label font-medium">
+              {{ form.tipo_conta.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.tipo_conta }}
+            {% if form.tipo_conta.errors %}
+              <div class="text-danger text-xs mt-1">
+                {% for error in form.tipo_conta.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="{{ form.password1.id_for_label }}" class="form-label font-medium">
+              {{ form.password1.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+              <div class="text-danger text-xs mt-1">
+                {% for error in form.password1.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="{{ form.password2.id_for_label }}" class="form-label font-medium">
+              {{ form.password2.label }} <span class="text-danger">*</span>
+            </label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+              <div class="text-danger text-xs mt-1">
+                {% for error in form.password2.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full mt-2">Criar conta</button>
+        </form>
+
+        <div class="mt-4 border-t border-subtle pt-4 text-center text-sm text-muted">
+          Já possui uma conta?
+          <a href="{% url 'login' %}" class="font-medium text-primary hover:underline">Entrar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
